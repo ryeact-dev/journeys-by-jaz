@@ -1,8 +1,9 @@
 import { defineConfig } from 'astro/config';
 
-// Fully self-contained output (inline CSS + JS, no absolute asset paths),
-// so the build works on GitHub Pages, any static host, or opened from disk.
+// Static site on Cloudflare. CSS and JS are inlined; assets use root-absolute paths (/img/...).
 export default defineConfig({
-  site: 'https://ryeact-dev.github.io',
-  build: { inlineStylesheets: 'always', format: 'file' },
+  site: 'https://journeysbyjaz.com',
+  // Canonical host: apex (journeysbyjaz.com). Pages use directory URLs with a trailing slash (/privacy/).
+  trailingSlash: 'always',
+  build: { inlineStylesheets: 'always', format: 'directory' },
 });

@@ -28,13 +28,13 @@ export function GET() {
 ${imgXml}
   </url>
   <url>
-    <loc>${SITE}/privacy</loc>
+    <loc>${SITE}/privacy/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
   <url>
-    <loc>${SITE}/terms</loc>
+    <loc>${SITE}/terms/</loc>
     <lastmod>2026-11-27</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>

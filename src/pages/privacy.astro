@@ -6,13 +6,13 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
   title="Privacy Policy | Journeys by Jaz"
   heading="Privacy Policy"
   description="What Journeys by Jaz collects through this website and its travel list form, how it is used and shared, how text-message consent works, and the choices you have."
-  path="/privacy"
+  path="/privacy/"
   updated={LEGAL_UPDATED}
 >
   <p><strong>Journeys by Jaz</strong> is an independent travel advisor and vacation planner affiliated with Enchanted Escapes Travel (Enchanted Escapes, LLC), an Authorized Disney Vacation Planner agency in Cypress, Texas. We serve Houston-area travelers and clients online across the United States. This policy explains what we collect through this website, how we use it and the choices you have.</p>
 
   <h2>What this policy covers</h2>
-  <p>This policy covers this website, our <a href={PLAN_URL}>travel list and planning form</a>, and the calls, emails and text messages you exchange with us. When you book travel, the details you give for the booking are also handled under the secure Enchanted Escapes Travel booking form, the privacy practices of that agency, and the policies of the travel supplier you choose (such as Disney, a cruise line or a resort). Our <a href="./terms">Terms of Service</a> apply to your use of this website and our services.</p>
+  <p>This policy covers this website, our <a href={PLAN_URL}>travel list and planning form</a>, and the calls, emails and text messages you exchange with us. When you book travel, the details you give for the booking are also handled under the secure Enchanted Escapes Travel booking form, the privacy practices of that agency, and the policies of the travel supplier you choose (such as Disney, a cruise line or a resort). Our <a href="/terms/">Terms of Service</a> apply to your use of this website and our services.</p>
 
   <h2>Information we collect</h2>
   <ul>
@@ -61,7 +61,7 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
   <p>Message frequency varies. Message and data rates may apply. Reply <strong>STOP</strong> at any time to cancel text messages. Reply <strong>HELP</strong> for help, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Replying STOP ends all texts from that number. If you want to keep service-related texts and stop promotional ones, email us and tell us.</p>
 
   <h3>Sharing your mobile information</h3>
-  <p>We do not share mobile numbers or text-message consent with third parties or affiliates for their marketing or promotional purposes. We may share this information with service providers that help us send the messages you agreed to, such as our messaging platform (GoHighLevel) and wireless carriers. Our <a href="./terms">Terms of Service</a> include the terms for text messages.</p>
+  <p>We do not share mobile numbers or text-message consent with third parties or affiliates for their marketing or promotional purposes. We may share this information with service providers that help us send the messages you agreed to, such as our messaging platform (GoHighLevel) and wireless carriers. Our <a href="/terms/">Terms of Service</a> include the terms for text messages.</p>
 
   <h2>Cookies and tracking</h2>
   <p>This website does not use advertising cookies or tracking pixels. Our forms and booking pages are hosted by third-party providers (such as GoHighLevel and Enchanted Escapes Travel) that may use cookies needed for those pages to work. If we add analytics or other tracking tools, we will update this policy and explain how to opt out.</p>
@@ -85,5 +85,5 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
   <p>We may update this policy from time to time. The date at the top shows when it last changed.</p>
 
   <h2>Contact us</h2>
-  <p>Questions about this policy? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href="tel:+17138870363">(713) 887-0363</a>.{MAILING_ADDRESS && <Fragment> Our business mailing address is {MAILING_ADDRESS}.</Fragment>} See also our <a href="./terms">Terms of Service</a>.</p>
+  <p>Questions about this policy? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href="tel:+17138870363">(713) 887-0363</a>.{MAILING_ADDRESS && <Fragment> Our business mailing address is {MAILING_ADDRESS}.</Fragment>} See also our <a href="/terms/">Terms of Service</a>.</p>
 </LegalLayout>

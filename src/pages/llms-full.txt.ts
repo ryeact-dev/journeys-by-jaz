@@ -11,7 +11,7 @@ Source: ${SITE}/ · Last updated: ${LAST_MOD} · Contact: ${PHONE_DISPLAY}, ${EM
 Journeys by Jaz is a vacation planner and travel agent for Disney, Universal Orlando, all-inclusive resort, cruise and group trips. For a $35 planning fee, Jaz researches and sends 2–3 custom options in 3 days, with what is included clearly listed. Jaz works online with Houston-area travelers and is affiliated with Enchanted Escapes Travel in Cypress, Texas.
 
 Headline: Vacations planned around your budget. Planned for you.
-Tagline: Tell me your dates and your budget, and in 3 days you’ll get 2–3 custom options with everything included spelled out. $35 planning fee · Options in 3 days · No pressure.
+Tagline: I’m Jaz, a personal vacation planner and travel agent. Tell me your dates and your budget, and in 3 days you’ll get 2–3 custom options with everything included spelled out. $35 planning fee · Options in 3 days · No pressure.
 
 ## Planning a vacation shouldn’t feel like a second job
 Between park tickets, resort rooms, cabins and payment dates, one trip can mean twenty open tabs. Jaz compares the options, keeps the total in view and handles the booking, so you can spend your time looking forward to the trip. Whether it’s a theme-park week, a cruise, an all-inclusive escape, a couples getaway or a trip with friends or family, you get a plan built around your budget.
@@ -40,8 +40,8 @@ ${who.map(([a, b]) => `- **${a}** ${b}`).join('\n')}
 ${faqs.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
 
 ## Contact and legal
-- Privacy Policy: ${SITE}/privacy
-- Terms of Service: ${SITE}/terms
+- Privacy Policy: ${SITE}/privacy/
+- Terms of Service: ${SITE}/terms/
 - Phone: ${PHONE_DISPLAY}
 - Email: ${EMAIL}
 - Start planning: ${PLAN_URL}

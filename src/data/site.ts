@@ -13,10 +13,10 @@ export const LAST_MOD = new Date().toISOString().slice(0, 10);
 export const SAME_AS: string[] = [];
 
 export const kinds: [string, string, string, string][] = [
-  ['Theme-park vacations', 'Walt Disney World, Disneyland or Universal Orlando? I compare resorts, tickets and dining to fit your budget, so you get the magic without overspending or overplanning.', './img/theme-park.webp', 'A lively cruise ship pool deck with a lifeguard and families swimming'],
-  ['Cruises, including from Galveston', 'Disney Cruise Line or another cruise line, your first sailing or your fifth. I help you choose the ship, cabin and itinerary, and for Houston-area travelers, a port you can drive to.', './img/cruises.webp', 'Two large cruise ships docked side by side at a sunny port'],
-  ['All-inclusive resorts', 'One price, fewer surprises. Couples, families or friends: I compare all-inclusive resorts by what’s included and the total cost, so you can relax from the moment you arrive.', './img/all-inclusive.webp', 'Resort towers beside a calm lagoon and sandy beach under blue sky'],
-  ['Group trips and reunions', 'Traveling with friends, cousins, grandparents or a whole crowd? I compare options for the whole group and keep the details in one plan.', './img/group-trips.webp', 'Groups gathered around hot tubs and the pool on a cruise ship deck'],
+  ['Theme-park vacations', 'Walt Disney World, Disneyland or Universal Orlando? I compare resorts, tickets and dining to fit your budget, so you get the magic without overspending or overplanning.', '/img/theme-park.webp', 'A lively cruise ship pool deck with a lifeguard and families swimming'],
+  ['Cruises, including from Galveston', 'Disney Cruise Line or another cruise line, your first sailing or your fifth. I help you choose the ship, cabin and itinerary, and for Houston-area travelers, a port you can drive to.', '/img/cruises.webp', 'Two large cruise ships docked side by side at a sunny port'],
+  ['All-inclusive resorts', 'One price, fewer surprises. Couples, families or friends: I compare all-inclusive resorts by what’s included and the total cost, so you can relax from the moment you arrive.', '/img/all-inclusive.webp', 'Resort towers beside a calm lagoon and sandy beach under blue sky'],
+  ['Group trips and reunions', 'Traveling with friends, cousins, grandparents or a whole crowd? I compare options for the whole group and keep the details in one plan.', '/img/group-trips.webp', 'Groups gathered around hot tubs and the pool on a cruise ship deck'],
 ];
 
 export const steps: [string, string, string, string][] = [

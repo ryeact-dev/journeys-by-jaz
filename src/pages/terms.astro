@@ -6,7 +6,7 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
   title="Terms of Service | Journeys by Jaz"
   heading="Terms of Service"
   description="Terms for using the Journeys by Jaz website and vacation planning services, including the planning fee, bookings and payments, text messages and cancellations."
-  path="/terms"
+  path="/terms/"
   updated={LEGAL_UPDATED}
 >
   <p>These terms apply to your use of the <strong>Journeys by Jaz</strong> website, including the travel list and planning form, and to our vacation planning services. Journeys by Jaz is an independent travel advisor affiliated with Enchanted Escapes Travel (Enchanted Escapes, LLC), an Authorized Disney Vacation Planner agency in Cypress, Texas. Florida Seller of Travel #ST40359. By using this website, you agree to these terms. If you do not agree, please do not use the site.</p>
@@ -60,7 +60,7 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
     <li><strong>Stop or get help.</strong> Reply <strong>STOP</strong> at any time to cancel. Reply <strong>HELP</strong> for help, or email <a href={`mailto:${EMAIL}`}>{EMAIL}</a>. Replying STOP ends all texts from that number. To keep service-related texts and stop promotional ones, email us. You can join again at any time through our forms.</li>
     <li><strong>Carriers are not liable.</strong> Wireless carriers are not liable for delayed or undelivered messages.</li>
     <li><strong>Your number.</strong> Give us only a number you own or are authorized to use, and tell us if it changes.</li>
-    <li><strong>Privacy.</strong> We do not share mobile numbers or text-message consent with third parties or affiliates for their marketing or promotional purposes. Read our <a href="./privacy">Privacy Policy</a>.</li>
+    <li><strong>Privacy.</strong> We do not share mobile numbers or text-message consent with third parties or affiliates for their marketing or promotional purposes. Read our <a href="/privacy/">Privacy Policy</a>.</li>
   </ul>
 
   <h2>Age requirement</h2>
@@ -90,7 +90,7 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
   <p>To the extent allowed by law, you agree to defend and hold harmless Journeys by Jaz, its owner and its affiliates from claims, losses and expenses (including reasonable attorneys’ fees) that come from your misuse of the website, your breach of these terms or inaccurate information you give us.</p>
 
   <h2>Privacy and security</h2>
-  <p>Our <a href="./privacy">Privacy Policy</a> explains how we handle your information and how we protect it.</p>
+  <p>Our <a href="/privacy/">Privacy Policy</a> explains how we handle your information and how we protect it.</p>
 
   <h2>Governing law and disputes</h2>
   <p>These terms are governed by the laws of the State of Texas, without regard to conflict-of-law rules. If you have a concern, please contact us first at <a href={`mailto:${EMAIL}`}>{EMAIL}</a> so we can try to resolve it informally. A dispute that cannot be resolved informally will be brought in the state or federal courts located in Texas, unless the law where you live requires otherwise.</p>
@@ -102,5 +102,5 @@ import { EMAIL, PLAN_URL, MAILING_ADDRESS, LEGAL_UPDATED } from '../data/site';
   <p>If any part of these terms is found unenforceable, the rest stays in effect. Our not enforcing a part is not a waiver of it. These terms, our Privacy Policy and any signed service agreement are the entire agreement between you and us about this website and our services.</p>
 
   <h2>Contact us</h2>
-  <p>Questions about these terms? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href="tel:+17138870363">(713) 887-0363</a>.{MAILING_ADDRESS && <Fragment> Our business mailing address is {MAILING_ADDRESS}.</Fragment>} See also our <a href="./privacy">Privacy Policy</a>.</p>
+  <p>Questions about these terms? Email <a href={`mailto:${EMAIL}`}>{EMAIL}</a> or call <a href="tel:+17138870363">(713) 887-0363</a>.{MAILING_ADDRESS && <Fragment> Our business mailing address is {MAILING_ADDRESS}.</Fragment>} See also our <a href="/privacy/">Privacy Policy</a>.</p>
 </LegalLayout>

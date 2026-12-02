@@ -33,8 +33,8 @@ const graph = {
 <Base title={title} description={description} path={path} preloadHero={false}>
   <script slot="head" type="application/ld+json" set:html={JSON.stringify(graph).replace(/</g, '\\u003c')} />
   <header class="legal-nav">
-    <a class="logo" href="./" aria-label="Journeys by Jaz, home"><img src="./img/logo.webp" alt="" width="46" height="46" /><span class="brand">{NAME}</span></a>
-    <a class="legal-back" href="./">← Back to home</a>
+    <a class="logo" href="/" aria-label="Journeys by Jaz, home"><img src="/img/logo.webp" alt="" width="46" height="46" /><span class="brand">{NAME}</span></a>
+    <a class="legal-back" href="/">← Back to home</a>
   </header>
   <main class="legal-page">
     <article>
@@ -48,7 +48,7 @@ const graph = {
     <div class="wrap">
       <div class="foot-bar">
         <span>© {new Date().getFullYear()} {NAME}. All rights reserved.</span>
-        <nav aria-label="Legal"><a href="./">Home</a><a href="./privacy">Privacy Policy</a><a href="./terms">Terms of Service</a><span class="credit">Website by <a href="https://www.rmdigitalsolutionsph.com/" target="_blank" rel="noopener">RM Digital Solutions</a></span></nav>
+        <nav aria-label="Legal"><a href="/">Home</a><a href="/privacy/">Privacy Policy</a><a href="/terms/">Terms of Service</a><span class="credit">Website by <a href="https://www.rmdigitalsolutionsph.com/" target="_blank" rel="noopener">RM Digital Solutions</a></span></nav>
       </div>
       <p class="legal-p">{NAME} is an independent travel advisor affiliated with Enchanted Escapes Travel (Enchanted Escapes, LLC), Cypress, TX. Florida Seller of Travel #ST40359. Prices and availability are subject to change without notice. As to Disney artwork and logos: © Disney. {NAME} is not owned or operated by The Walt Disney Company.</p>
     </div>
