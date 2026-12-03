@@ -250,7 +250,7 @@ export const servicePages: ServicePage[] = [
   // ---------------------------------------------------------------------------------------------
   {
     slug: 'disney-travel-agent',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'theme-park',
     pillar: 'Theme-park vacations',
@@ -398,7 +398,7 @@ export const servicePages: ServicePage[] = [
   // ---------------------------------------------------------------------------------------------
   {
     slug: 'all-inclusive-vacation-planner',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'all-inclusive',
     pillar: 'All-inclusive resorts',
@@ -530,7 +530,7 @@ export const servicePages: ServicePage[] = [
   // ---------------------------------------------------------------------------------------------
   {
     slug: 'group-travel-reunions',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'group-travel',
     pillar: 'Group trips and reunions',
@@ -647,7 +647,7 @@ export const servicePages: ServicePage[] = [
   // ---------------------------------------------------------------------------------------------
   {
     slug: 'disney-cruise-from-galveston',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'cruises',
     spoke: true,
@@ -765,7 +765,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'carnival-cruises-from-galveston',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'cruises',
     spoke: true,
@@ -891,7 +891,7 @@ export const servicePages: ServicePage[] = [
   },
   {
     slug: 'royal-caribbean-cruises-from-galveston',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'cruises',
     spoke: true,
