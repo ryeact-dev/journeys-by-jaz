@@ -8,6 +8,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Faq from '../components/Faq.astro';
 import { serviceHref, type NavKey } from '../data/services';
+import { srcset } from '../data/images';
 import { MAILTO, PLAN_URL, TITLE, DESCRIPTION, kinds, steps, covers, who, faqs } from '../data/site';
 
 const plan = PLAN_URL;
@@ -26,7 +27,7 @@ const stats = [
   <main id="top">
     <!-- HERO -->
     <div class="hero">
-      <img class="hero-img" src="/hero.webp" alt="A cruise ship docked in turquoise water under a deep blue sky" width="2000" height="1170" fetchpriority="high" />
+      <img class="hero-img" src="/hero.webp" srcset={srcset('/hero.webp')} sizes="100vw" alt="A cruise ship docked in turquoise water under a deep blue sky" width="2000" height="1170" fetchpriority="high" />
       <div class="pill h-in"><b>$35</b> planning fee per trip · Options within 3 days · No pressure</div>
       <div class="hero-in">
         <div>
@@ -86,10 +87,10 @@ const stats = [
         <div class="exp">
           {kinds.map(([t, d, img, alt, key], i) => (
             <div class="exp-c reveal" id={key} data-delay={(i % 2) * 120}>
-              <div class="exp-img"><img src={img} alt={alt} width="1210" height="707" loading="lazy" /></div>
+              <div class="exp-img"><img src={img} srcset={srcset(img)} sizes="(max-width: 860px) 92vw, 540px" alt={alt} width="1210" height="707" loading="lazy" decoding="async" /></div>
               <div class="exp-b">
                 <h3>{t}</h3><p>{d}</p>
-                {!serviceHref(key as NavKey, true).startsWith('#') && <a class="exp-more" href={serviceHref(key as NavKey, true)}>Learn more →</a>}
+                {!serviceHref(key as NavKey, true).startsWith('#') && <a class="exp-more" href={serviceHref(key as NavKey, true)} aria-label={`Learn more about ${t}`}>Learn more →</a>}
                 <Btn href={plan} variant="ghost">Plan My Trip</Btn>
               </div>
             </div>
@@ -139,7 +140,7 @@ const stats = [
     <section id="about" style="padding-top:20px">
       <div class="wrap story">
         <div class="story-img reveal">
-          <img src="/img/about-jaz.webp" alt="Jaz, your vacation planner, smiling at a table with her laptop" width="1200" height="1500" loading="lazy" />
+          <img src="/img/about-jaz.webp" srcset={srcset('/img/about-jaz.webp')} sizes="(max-width: 860px) 92vw, 540px" decoding="async" alt="Jaz, your vacation planner, smiling at a table with her laptop" width="1200" height="1500" loading="lazy" />
         </div>
         <div class="story-t">
           <div class="kicker reveal"><i>05/</i><span>About me</span></div>
@@ -175,12 +176,12 @@ const stats = [
           <p>Cruise decks, resort pools, park days and time with the people you love. These are the moments I plan every trip around.</p>
         </SectionHead>
         <div class="gal">
-          <div class="g-big reveal"><img src="/img/gallery-swimming.webp" alt="Two people swimming in clear turquoise water with mountains behind" width="1050" height="1400" loading="lazy" /></div>
-          <div class="reveal" data-delay="100"><img src="/img/gallery-cruise-ship.webp" alt="A Carnival cruise ship sailing past a cruise deck railing" width="1400" height="1050" loading="lazy" /></div>
-          <div class="reveal" data-delay="200"><img src="/img/gallery-open-sea.webp" alt="Deep blue open sea seen from a cruise ship deck" width="1400" height="1050" loading="lazy" /></div>
-          <div class="reveal" data-delay="300"><img src="/img/gallery-mountains.webp" alt="Green mountains and coastal homes across blue water" width="1400" height="1050" loading="lazy" /></div>
-          <div class="reveal" data-delay="400"><img class="top" src="/img/gallery-port.webp" alt="A Royal Caribbean ship docked at the port" width="1400" height="1050" loading="lazy" /></div>
-          <div class="g-big reveal" data-delay="500"><img src="/img/gallery-coast.webp" alt="Turquoise waves breaking on a rocky shore with a cruise ship on the horizon" width="1050" height="1400" loading="lazy" /></div>
+          <div class="g-big reveal"><img src="/img/gallery-swimming.webp" srcset={srcset('/img/gallery-swimming.webp')} sizes="(max-width: 860px) 46vw, 280px" decoding="async" alt="Two people swimming in clear turquoise water with mountains behind" width="1050" height="1400" loading="lazy" /></div>
+          <div class="reveal" data-delay="100"><img src="/img/gallery-cruise-ship.webp" srcset={srcset('/img/gallery-cruise-ship.webp')} sizes="(max-width: 860px) 46vw, 280px" decoding="async" alt="A Carnival cruise ship sailing past a cruise deck railing" width="1400" height="1050" loading="lazy" /></div>
+          <div class="reveal" data-delay="200"><img src="/img/gallery-open-sea.webp" srcset={srcset('/img/gallery-open-sea.webp')} sizes="(max-width: 860px) 46vw, 280px" decoding="async" alt="Deep blue open sea seen from a cruise ship deck" width="1400" height="1050" loading="lazy" /></div>
+          <div class="reveal" data-delay="300"><img src="/img/gallery-mountains.webp" srcset={srcset('/img/gallery-mountains.webp')} sizes="(max-width: 860px) 46vw, 280px" decoding="async" alt="Green mountains and coastal homes across blue water" width="1400" height="1050" loading="lazy" /></div>
+          <div class="reveal" data-delay="400"><img class="top" src="/img/gallery-port.webp" srcset={srcset('/img/gallery-port.webp')} sizes="(max-width: 860px) 46vw, 280px" decoding="async" alt="A Royal Caribbean ship docked at the port" width="1400" height="1050" loading="lazy" /></div>
+          <div class="g-big reveal" data-delay="500"><img src="/img/gallery-coast.webp" srcset={srcset('/img/gallery-coast.webp')} sizes="(max-width: 860px) 46vw, 280px" decoding="async" alt="Turquoise waves breaking on a rocky shore with a cruise ship on the horizon" width="1050" height="1400" loading="lazy" /></div>
         </div>
       </div>
     </section>

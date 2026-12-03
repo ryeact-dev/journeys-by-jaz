@@ -4,6 +4,14 @@ import { SITE } from './site';
 
 export type NavKey = 'theme-park' | 'cruises' | 'all-inclusive' | 'group-travel';
 
+/** A real-world entity the page is about (helps search and AI engines ground the page). */
+export interface Entity {
+  type: string; // schema.org type, e.g. 'Place', 'Organization', 'TouristAttraction'
+  name: string;
+  url: string; // official site
+  address?: { streetAddress: string; addressLocality: string; addressRegion: string; postalCode: string; addressCountry: string };
+}
+
 export interface Block {
   /** Small label above the heading, e.g. "Getting there". */
   kicker?: string;
@@ -36,6 +44,14 @@ export interface ServicePage {
   description: string; // meta description, aim for 140–160 chars
   h1: string;
   intro: string[];
+  /** AEO: a 40–70 word, answer-first summary shown under the hero and used for the schema abstract. Include the key facts. */
+  quickAnswer: string;
+  /** GEO: entities the page is about (official URLs). */
+  about?: Entity[];
+  /** GEO: the place the content is about, if any (e.g. the Port of Galveston). */
+  contentLocation?: Entity;
+  /** Parent page for breadcrumbs (spokes point to their pillar). */
+  parentSlug?: string;
   serviceType: string; // schema.org Service.serviceType
   image?: { src: string; alt: string };
   /** [value, label] cards shown under the hero. */
@@ -88,6 +104,15 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz, a vacation planner and travel agent. Share your dates and your budget, and within 3 days you’ll get 2–3 custom options with what’s included spelled out.',
     ],
     serviceType: 'Cruise planning',
+    quickAnswer:
+      'Cruises from Galveston sail from the Port of Galveston, about an hour from Houston, so Houston-area travelers can drive instead of fly. The Port lists six cruise lines (Carnival, Royal Caribbean, Norwegian, Disney, Princess and MSC) across four terminals. I compare sailings, cabins, parking and a hotel night, and send 2–3 options within 3 days for a $35 planning fee per trip.',
+    about: [
+      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+      { type: 'Organization', name: 'Carnival Cruise Line', url: 'https://www.carnival.com/' },
+      { type: 'Organization', name: 'Royal Caribbean International', url: 'https://www.royalcaribbean.com/' },
+      { type: 'Organization', name: 'Disney Cruise Line', url: 'https://disneycruise.disney.go.com/' },
+    ],
+    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
     image: undefined,
     glance: [
       ['~1 hr', 'Drive from Houston to the Port of Galveston'],
@@ -251,6 +276,13 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz, a vacation planner and travel agent. Share your dates and your budget, and within 3 days you’ll get 2–3 custom options with what’s included spelled out.',
     ],
     serviceType: 'Theme-park vacation planning',
+    quickAnswer:
+      'A Disney travel agent compares resorts, tickets and dining for you, books the trip and stays reachable if plans change. I do that for Walt Disney World, Disneyland and Universal Orlando. Share your dates and budget and you’ll get 2–3 custom options within 3 days. The planning fee is $35 per trip, separate from your travel costs.',
+    about: [
+      { type: 'TouristAttraction', name: 'Walt Disney World Resort', url: 'https://disneyworld.disney.go.com/' },
+      { type: 'TouristAttraction', name: 'Disneyland Resort', url: 'https://disneyland.disney.go.com/' },
+      { type: 'TouristAttraction', name: 'Universal Orlando Resort', url: 'https://www.universalorlando.com/' },
+    ],
     glance: [
       ['Florida', 'Walt Disney World and Universal Orlando'],
       ['California', 'Disneyland'],
@@ -391,6 +423,8 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz. Tell me your dates and your budget, and within 3 days I’ll send 2–3 custom resort options, with what’s included clearly spelled out.',
     ],
     serviceType: 'All-inclusive resort planning',
+    quickAnswer:
+      'An all-inclusive vacation planner compares resorts by what’s included, room types, extras and total price, so you know what you’re really paying for. I plan all-inclusive trips for couples, families and groups, including options in Mexico and the Caribbean. You get 2–3 custom options within 3 days for a $35 planning fee per trip.',
     image: { src: '/img/all-inclusive.webp', alt: 'Resort towers beside a calm lagoon and sandy beach under blue sky' },
     glance: [
       ['2–3', 'Custom resort options built around your budget'],
@@ -516,6 +550,8 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz. Send me your group size, your dates and a budget range, and within 3 days you’ll get 2–3 custom options with the costs spelled out.',
     ],
     serviceType: 'Group travel and reunion planning',
+    quickAnswer:
+      'A group travel planner compares options for the whole group and keeps the details in one plan. I plan reunions and trips for friends and extended families on cruises, at resorts and at theme parks, and I tell you up front what each choice costs. You get 2–3 custom options within 3 days for a $35 planning fee per trip.',
     image: { src: '/img/group-trips.webp', alt: 'Groups gathered around hot tubs and the pool on a cruise ship deck' },
     glance: [
       ['1 plan', 'One place for all the details'],
@@ -627,6 +663,14 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz, and I plan cruises around real budgets. Share your dates and who’s going, and within 3 days you’ll get 2–3 custom options with everything spelled out.',
     ],
     serviceType: 'Cruise planning',
+    quickAnswer:
+      'Disney Cruise Line sails from the Port of Galveston, primarily from Terminal 28 (some sailings use Terminal 25), about an hour from Houston. Disney Magic has run 4-, 5- and 7-night trips there. I compare sailings, cabins, parking and a hotel night, and send 2–3 options within 3 days. The planning fee is $35 per trip.',
+    about: [
+      { type: 'Organization', name: 'Disney Cruise Line', url: 'https://disneycruise.disney.go.com/' },
+      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+    ],
+    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+    parentSlug: 'cruises-from-galveston',
     glance: [
       ['~1 hr', 'Drive from Houston to the Port of Galveston'],
       ['Terminal 28', 'Where Disney primarily sails from, per the Port'],
@@ -737,6 +781,14 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz. Tell me when you’d like to sail and what you want to spend, and within 3 days you’ll get 2–3 custom options with what’s included spelled out.',
     ],
     serviceType: 'Cruise planning',
+    quickAnswer:
+      'Carnival cruises from Galveston primarily sail from Terminal 25 at the Port of Galveston, about an hour from Houston. The Port runs official parking lots near Terminals 25 and 28, with walking and free-shuttle options. I compare sailings, cabins, parking and a hotel night, and send 2–3 options within 3 days for a $35 planning fee per trip.',
+    about: [
+      { type: 'Organization', name: 'Carnival Cruise Line', url: 'https://www.carnival.com/' },
+      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+    ],
+    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+    parentSlug: 'cruises-from-galveston',
     image: { src: '/img/gallery-cruise-ship.webp', alt: 'A Carnival cruise ship sailing past a cruise deck railing' },
     glance: [
       ['~1 hr', 'Drive from Houston to the Port of Galveston'],
@@ -855,6 +907,14 @@ export const servicePages: ServicePage[] = [
       'I’m Jaz. Share your dates and your budget, and within 3 days I’ll send 2–3 custom options, with what’s included clearly spelled out.',
     ],
     serviceType: 'Cruise planning',
+    quickAnswer:
+      'Royal Caribbean cruises from Galveston sail from Terminal 10 at Pier 10, 1402 Harborside Drive, about an hour from Houston. The Port lists parking lots with walking and shuttle options, and many cruise lines offer airport transfers. I compare sailings, cabins and parking, and send 2–3 options within 3 days for a $35 planning fee per trip.',
+    about: [
+      { type: 'Organization', name: 'Royal Caribbean International', url: 'https://www.royalcaribbean.com/' },
+      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+    ],
+    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
+    parentSlug: 'cruises-from-galveston',
     image: { src: '/img/cruises.webp', alt: 'Two large cruise ships docked side by side at a sunny port' },
     glance: [
       ['~1 hr', 'Drive from Houston to the Port of Galveston'],
@@ -982,6 +1042,9 @@ export function validateServicePage(p: ServicePage): void {
   if (!has(p.intro[0] ?? '')) problems.push('primary keyword missing from the first intro paragraph');
   if (p.description.length > 165) problems.push(`meta description is ${p.description.length} chars (max ~160)`);
   if (!p.faqs.length) problems.push('no FAQs');
+  const qa = (p.quickAnswer ?? '').trim().split(/\s+/).length;
+  if (qa < 30 || qa > 90) problems.push(`quickAnswer is ${qa} words (aim for 40–70)`);
+  if (p.parentSlug && !servicePages.some((x) => x.slug === p.parentSlug)) problems.push(`unknown parentSlug "${p.parentSlug}"`);
   for (const b of p.blocks) for (const l of b.links ?? []) if (!servicePages.some((x) => x.slug === l.slug)) problems.push(`block link to unknown slug "${l.slug}"`);
   for (const sl of p.relatedSlugs ?? []) if (!servicePages.some((x) => x.slug === sl)) problems.push(`relatedSlugs has unknown slug "${sl}"`);
   if (p.published && JSON.stringify(p).includes('[TODO')) problems.push('still contains [TODO] placeholders');

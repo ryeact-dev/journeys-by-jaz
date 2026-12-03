@@ -1,3 +1,4 @@
+import { publishedPages, pageAbsUrl } from '../data/services';
 import { SITE, NAME, EMAIL, PHONE_DISPLAY, PLAN_URL, DESCRIPTION, LAST_MOD, kinds, steps, covers, who, faqs } from '../data/site';
 
 export function GET() {
@@ -38,6 +39,8 @@ ${who.map(([a, b]) => `- **${a}** ${b}`).join('\n')}
 
 ## Frequently asked questions
 ${faqs.map(([q, a]) => `### ${q}\n${a}`).join('\n\n')}
+
+${publishedPages().map((p) => `## ${p.h1} (${pageAbsUrl(p)})\n**Quick answer:** ${p.quickAnswer}\n\n${p.intro.join('\n\n')}\n\n${p.blocks.map((b) => `### ${b.h2}\n${(b.paragraphs ?? []).join('\n\n')}${b.bullets ? '\n' + b.bullets.map((x) => `- ${x}`).join('\n') : ''}${b.table ? '\n\n' + [b.table.head.join(' | '), b.table.head.map(() => '---').join(' | '), ...b.table.rows.map((r) => r.join(' | '))].join('\n') : ''}${b.note ? '\n\n' + b.note : ''}`).join('\n\n')}\n\n### FAQs: ${p.h1}\n${p.faqs.map(([q, a]) => `**${q}** ${a}`).join('\n\n')}${p.sources ? '\n\nSources (checked ' + p.sourcesChecked + '): ' + p.sources.map((x) => x.label + ' ' + x.href).join('; ') : ''}\n\nLast updated: ${p.updated}`).join('\n\n')}
 
 ## Contact and legal
 - Privacy Policy: ${SITE}/privacy/

@@ -20,7 +20,12 @@ export function GET() {
     .map(([p, caption, title]) => `    <image:image>\n      <image:loc>${SITE}${p}</image:loc>\n      <image:caption>${esc(caption)}</image:caption>\n      <image:title>${esc(title)}</image:title>\n    </image:image>`)
     .join('\n');
   const servicesXml = publishedPages()
-    .map((p) => `  <url>\n    <loc>${pageAbsUrl(p)}</loc>\n    <lastmod>${p.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
+    .map((p) => {
+      const imgs = [`/og/${p.slug}.jpg`, ...(p.image ? [p.image.src] : [])]
+        .map((src) => `\n    <image:image>\n      <image:loc>${SITE}${src}</image:loc>\n      <image:caption>${esc(p.image?.alt ?? p.h1)}</image:caption>\n      <image:title>${esc(p.cardTitle)}</image:title>\n    </image:image>`)
+        .join('');
+      return `  <url>\n    <loc>${pageAbsUrl(p)}</loc>\n    <lastmod>${p.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${p.spoke ? '0.7' : '0.8'}</priority>${imgs}\n  </url>`;
+    })
     .join('\n');
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">

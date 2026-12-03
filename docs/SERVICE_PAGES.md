@@ -38,3 +38,11 @@ The URL is `/<slug>/` (apex host, trailing slash).
 ## Status (3 Dec 2026)
 Published: `cruises-from-galveston`. Drafts, ready for review: `disney-travel-agent`, `all-inclusive-vacation-planner`,
 `group-travel-reunions`, `disney-cruise-from-galveston`, `carnival-cruises-from-galveston`, `royal-caribbean-cruises-from-galveston`.
+
+## SEO, AEO and GEO built into every service page
+- **SEO:** unique title (<=61 chars) and description (<=160), one H1, canonical on the apex host with trailing slash, OG/Twitter with a per-page 1200x630 image (`public/og/<slug>.jpg`), hreflang, parent breadcrumbs (visible and in schema), internal links between pillar and spokes, sitemap entry with `lastmod` and images, responsive images (`srcset`, explicit width/height, hero preloaded).
+- **AEO (answer engines):** a "quick answer" box under the hero (40-70 words, answer first, key facts) that is also the schema `abstract` and is marked `speakable`; FAQ answers start with the direct answer; FAQPage schema matches the visible FAQ.
+- **GEO (generative engines):** entities with official URLs (`about`, `contentLocation`, e.g. Port of Galveston as a Place with its address), `citation` for the official sources, author (Jaz, Person) and publisher (Organization), visible sources and dates, `llms.txt` and `llms-full.txt` (which includes the full text of every published page), AI crawlers allowed in `robots.txt`.
+- **Technical:** 404 page (noindex), skip link, focus styles, security and cache headers (`public/_headers`), redirects (`public/_redirects`), no layout shift.
+
+Run `npm run build && npm run audit` before publishing. It must print `ALL CHECKS PASS`.

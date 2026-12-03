@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Btn from '../components/Btn.astro';
+import { MAILTO, PLAN_URL } from '../data/site';
+import { publishedPages, pageUrl } from '../data/services';
+const links = publishedPages().filter((p) => !p.spoke);
+---
+<Base title="Page not found | Journeys by Jaz" description="That page isn’t here. Head back to the Journeys by Jaz home page, or tell me your dates and budget and I’ll plan your trip." path="/404.html" noindex preloadHero={false}>
+  <SiteHeader />
+  <main id="top" class="nf">
+    <div>
+      <h1>Oops, wrong turn.</h1>
+      <p>That page isn’t here. Let’s get you back on course, or just tell me your dates and budget and I’ll do the planning.</p>
+      <h2 class="nf-h2">Where to next?</h2>
+      <div class="row">
+        <Btn href="/" variant="dark" icon="none">Back to home</Btn>
+        <Btn href={PLAN_URL} variant="out">Plan My Trip</Btn>
+        <Btn href={MAILTO} variant="out" icon="mail">Email Me</Btn>
+      </div>
+      {links.length > 0 && <ul aria-label="Popular pages">{links.map((p) => <li><a href={pageUrl(p)}>{p.cardTitle}</a></li>)}</ul>}
+    </div>
+  </main>
+  <SiteFooter />
+</Base>

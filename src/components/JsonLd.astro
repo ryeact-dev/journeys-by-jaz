@@ -3,6 +3,7 @@ import {
   SITE, NAME, EMAIL, PHONE_E164, PLAN_URL, TITLE, DESCRIPTION, LAST_MOD, SAME_AS,
   kinds, steps, faqs,
 } from '../data/site';
+import { serviceHref } from '../data/services';
 
 const id = (frag: string) => `${SITE}/#${frag}`;
 const serviceTypeByKey: Record<string, string> = {
@@ -57,7 +58,7 @@ const services = kinds.map(([name, desc, , , key]) => ({
   name,
   serviceType: serviceTypeByKey[key],
   description: desc,
-  url: `${SITE}/#${key}`,
+  url: (() => { const h = serviceHref(key as any, true); return h.startsWith('#') ? `${SITE}/${h}` : `${SITE}${h}`; })(),
   provider: { '@id': id('organization') },
   areaServed: [
     { '@type': 'City', name: 'Houston' },

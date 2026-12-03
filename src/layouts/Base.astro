@@ -2,7 +2,8 @@
 import '../styles/global.css';
 import animations from '../scripts/animations.js?raw';
 import { SITE, NAME, LAST_MOD } from '../data/site';
-interface Props { title: string; description: string; path?: string; image?: string; imageAlt?: string; preloadHero?: boolean; noindex?: boolean; keywords?: string; }
+import { srcset } from '../data/images';
+interface Props { title: string; description: string; path?: string; image?: string; imageAlt?: string; preloadHero?: boolean; noindex?: boolean; keywords?: string; modified?: string; preloadImage?: { src: string; srcset?: string; sizes?: string }; }
 const {
   title,
   description,
@@ -11,6 +12,8 @@ const {
   imageAlt = 'Journeys by Jaz: a cruise ship docked under a deep blue sky',
   preloadHero = true,
   noindex = false,
+  modified = LAST_MOD,
+  preloadImage,
   keywords = 'travel agent Houston, vacation planner, Disney vacation planner, Universal Orlando vacation, all-inclusive resorts, cruises from Galveston, group travel, family reunion trips, budget vacation planning, Houston travel agent, Enchanted Escapes Travel',
 } = Astro.props;
 const robots = noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
@@ -46,7 +49,7 @@ const ogImage = SITE + image;
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content={imageAlt} />
-    <meta property="og:updated_time" content={LAST_MOD} />
+    <meta property="og:updated_time" content={modified} />
 
     <!-- Twitter / X -->
     <meta name="twitter:card" content="summary_large_image" />
@@ -75,11 +78,13 @@ const ogImage = SITE + image;
     <link rel="describedby" type="text/markdown" href="/llms.txt" />
 
     <!-- LCP image -->
-    {preloadHero && <link rel="preload" as="image" href="/hero.webp" fetchpriority="high" />}
+    {preloadHero && <link rel="preload" as="image" href="/hero.webp" imagesrcset={srcset('/hero.webp')} imagesizes="100vw" fetchpriority="high" />}
+    {preloadImage && <link rel="preload" as="image" href={preloadImage.src} imagesrcset={preloadImage.srcset} imagesizes={preloadImage.sizes} fetchpriority="high" />}
 
     <slot name="head" />
   </head>
   <body>
+    <a class="skip" href="#top">Skip to content</a>
     <slot />
     <script is:inline set:html={animations} />
   </body>

@@ -433,3 +433,20 @@ section[id],.exp-c[id]{scroll-margin-top:110px}
 .sp-links{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:18px}
 .sp-links a{color:var(--teal);font-weight:600;font-size:16px;text-decoration:underline;text-underline-offset:4px}
 .sp-links a:hover{color:var(--ink)}
+
+/* ---------- a11y / technical ---------- */
+.skip{position:fixed;left:12px;top:-60px;z-index:100;background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;transition:top .2s}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+.sp-quick{margin:36px 0 0}
+.sp-quick-in{background:var(--teal-soft);border-radius:var(--r);padding:26px 30px;border-left:5px solid var(--teal)}
+.sp-quick-in b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin-bottom:8px}
+.sp-quick-in p{font-size:19px;line-height:1.6;color:var(--ink);margin:0}
+.crumbs a:hover{text-decoration:underline}
+.nf{min-height:70vh;display:grid;place-items:center;text-align:center;padding:160px 24px 80px}
+.nf h1{font-size:clamp(40px,7vw,80px);margin-bottom:14px}
+.nf p{color:var(--muted);font-size:19px;max-width:520px;margin:0 auto 26px}
+.nf .row{justify-content:center}
+.nf ul{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:center;margin-top:30px}
+.nf li a{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px}
+.nf-h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px}

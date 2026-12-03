@@ -7,7 +7,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "build:drafts": "SHOW_DRAFTS=1 astro build"
+    "build:drafts": "SHOW_DRAFTS=1 astro build",
+    "audit": "python3 scripts/seo-audit.py"
   },
   "dependencies": {
     "astro": "^5.0.0"

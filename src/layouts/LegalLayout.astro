@@ -7,6 +7,8 @@ const url = SITE + path;
 const graph = {
   '@context': 'https://schema.org',
   '@graph': [
+    { '@type': ['TravelAgency', 'LocalBusiness'], '@id': `${SITE}/#organization`, name: NAME, url: `${SITE}/`, logo: `${SITE}/img/logo-large.webp`, telephone: '+17138870363', email: 'journeysbyjaz@gmail.com' },
+    { '@type': 'WebSite', '@id': `${SITE}/#website`, url: `${SITE}/`, name: NAME, inLanguage: 'en-US', publisher: { '@id': `${SITE}/#organization` } },
     {
       '@type': 'WebPage',
       '@id': `${url}#webpage`,
@@ -36,7 +38,7 @@ const graph = {
     <a class="logo" href="/" aria-label="Journeys by Jaz, home"><img src="/img/logo.webp" alt="" width="46" height="46" /><span class="brand">{NAME}</span></a>
     <a class="legal-back" href="/">← Back to home</a>
   </header>
-  <main class="legal-page">
+  <main class="legal-page" id="top">
     <article>
       <p class="legal-kicker">Legal</p>
       <h1>{heading}</h1>

@@ -1,11 +1,27 @@
 ---
 import { SITE, NAME, PHONE_E164, EMAIL, PLAN_URL } from '../data/site';
-import { pageAbsUrl, type ServicePage } from '../data/services';
+import { pageAbsUrl, pageBySlug, type ServicePage, type Entity } from '../data/services';
 interface Props { page: ServicePage }
 const { page } = Astro.props;
 const url = pageAbsUrl(page);
 const id = (frag: string) => `${SITE}/#${frag}`;
 const pid = (frag: string) => `${url}#${frag}`;
+const parent = page.parentSlug ? pageBySlug(page.parentSlug) : undefined;
+const entity = (e: Entity) => ({
+  '@type': e.type,
+  name: e.name,
+  url: e.url,
+  sameAs: [e.url],
+  ...(e.address ? { address: { '@type': 'PostalAddress', ...e.address } } : {}),
+});
+const person = {
+  '@type': 'Person',
+  '@id': id('jaz'),
+  name: 'Jaz',
+  jobTitle: 'Independent Travel Advisor and Vacation Planner',
+  url: `${SITE}/#about`,
+  worksFor: { '@id': id('organization') },
+};
 
 const graph = [
   {
@@ -22,6 +38,7 @@ const graph = [
       { '@type': 'Country', name: 'United States' },
     ],
   },
+  person,
   { '@type': 'WebSite', '@id': id('website'), url: `${SITE}/`, name: NAME, inLanguage: 'en-US', publisher: { '@id': id('organization') } },
   {
     '@type': 'WebPage',
@@ -31,18 +48,27 @@ const graph = [
     description: page.description,
     inLanguage: 'en-US',
     isPartOf: { '@id': id('website') },
-    about: { '@id': pid('service') },
+    about: [{ '@id': pid('service') }, ...(page.about ?? []).map(entity)],
+    abstract: page.quickAnswer,
+    author: { '@id': id('jaz') },
+    publisher: { '@id': id('organization') },
+    ...(page.reviewedByJaz ? { reviewedBy: { '@id': id('jaz') } } : {}),
+    isAccessibleForFree: true,
+    datePublished: page.updated,
     dateModified: page.updated,
-    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${page.image?.src ?? '/og-image.jpg'}` },
+    ...(page.contentLocation ? { contentLocation: entity(page.contentLocation) } : {}),
+    ...(page.sources?.length ? { citation: page.sources.map((s) => ({ '@type': 'CreativeWork', name: s.label, url: s.href })) } : {}),
+    primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}/og/${page.slug}.jpg`, width: 1200, height: 630 },
     breadcrumb: { '@id': pid('breadcrumb') },
-    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.sp-intro p', '.faq summary'] },
+    speakable: { '@type': 'SpeakableSpecification', cssSelector: ['h1', '.sp-quick-in p', '.faq summary'] },
   },
   {
     '@type': 'BreadcrumbList',
     '@id': pid('breadcrumb'),
     itemListElement: [
       { '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE}/` },
-      { '@type': 'ListItem', position: 2, name: page.h1, item: url },
+      ...(parent ? [{ '@type': 'ListItem', position: 2, name: parent.cardTitle, item: pageAbsUrl(parent) }] : []),
+      { '@type': 'ListItem', position: parent ? 3 : 2, name: page.cardTitle, item: url },
     ],
   },
   {
@@ -51,6 +77,7 @@ const graph = [
     name: page.h1,
     serviceType: page.serviceType,
     description: page.description,
+    abstract: page.quickAnswer,
     url,
     provider: { '@id': id('organization') },
     areaServed: [
