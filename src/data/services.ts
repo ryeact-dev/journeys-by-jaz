@@ -13,6 +13,8 @@ export interface Entity {
 }
 
 export interface Block {
+  /** Anchor id for deep links and the "On this page" list, e.g. 'carnival-cruises-from-galveston'. */
+  id?: string;
   /** Small label above the heading, e.g. "Getting there". */
   kicker?: string;
   /** Internal links shown under the block (only to pages that are visible/published). */
@@ -94,6 +96,10 @@ export const servicePages: ServicePage[] = [
       '3 day cruises from galveston',
       '4 day cruises from galveston',
       'family cruises from galveston',
+      'carnival cruises from galveston',
+      'royal caribbean cruises from galveston',
+      'disney cruise from galveston',
+      'disney cruise line booking',
     ],
     title: 'Cruises from Galveston on a Budget | Journeys by Jaz',
     description:
@@ -122,6 +128,7 @@ export const servicePages: ServicePage[] = [
     ],
     blocks: [
       {
+        id: 'why-galveston',
         kicker: 'Why Galveston',
         h2: 'Why sail from Galveston instead of flying',
         paragraphs: [
@@ -130,6 +137,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
+        id: 'cruise-lines',
         kicker: 'Cruise lines',
         h2: 'Cruise lines that sail from Galveston, and their terminals',
         paragraphs: [
@@ -149,6 +157,7 @@ export const servicePages: ServicePage[] = [
         note: 'Terminals and schedules change. Source: Port of Galveston, checked December 3, 2026.',
       },
       {
+        id: 'routes',
         kicker: 'Routes',
         h2: 'Where cruises from Galveston go',
         paragraphs: [
@@ -157,6 +166,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
+        id: 'getting-there',
         kicker: 'Getting there',
         h2: 'Getting to the Port of Galveston',
         bullets: [
@@ -167,6 +177,7 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
+        id: 'parking',
         kicker: 'Parking',
         h2: 'Cruise parking at the Port of Galveston',
         paragraphs: [
@@ -191,6 +202,41 @@ export const servicePages: ServicePage[] = [
         note: 'Source: Port of Galveston, checked December 3, 2026. Details change, so confirm on the Port’s website before you travel.',
       },
       {
+        id: 'carnival-cruises-from-galveston',
+        kicker: 'Carnival',
+        h2: 'Carnival cruises from Galveston',
+        paragraphs: [
+          'Carnival is one of the cruise lines I mainly book. According to the Port, Terminal 25 (2502 Harborside Drive, previously Terminal 1) primarily serves Carnival, and it sits directly across the street from several cruise parking lots. Dates and itineraries change, so I check the current schedule and compare sailings and cabins for your dates and budget.',
+          'For a Carnival sailing, the lots serving Terminals 25 and 28 are the ones to look at: the Express Lot and SMP Garage are a short walk, and Economy Lots A and B have a free shuttle. Confirm your terminal with Carnival before you travel.',
+        ],
+      },
+      {
+        id: 'royal-caribbean-cruises-from-galveston',
+        kicker: 'Royal Caribbean',
+        h2: 'Royal Caribbean cruises from Galveston',
+        paragraphs: [
+          'Royal Caribbean is another line I mainly book. It sails from Terminal 10, at Pier 10 (1402 Harborside Drive). The Port calls it the newest cruise terminal in Galveston, the first Net-Zero Energy cruise terminal in the world and the first LEED Gold-certified terminal in Texas, and says it currently handles some of the largest Oasis-class ships.',
+          'The Port notes that Terminal 10 is slightly farther from the central parking lots, so look at your parking options before sailing day. Which lots have a shuttle can differ, so check the Port’s parking map when you reserve.',
+          'The Port also says many cruise lines, including Royal Caribbean, offer direct transfers from the Houston airports that you can book in advance.',
+        ],
+      },
+      {
+        id: 'disney-cruise-from-galveston',
+        kicker: 'Disney Cruise Line',
+        h2: 'Disney cruise from Galveston',
+        paragraphs: [
+          'Disney Cruise Line sails from the Port of Galveston, and Disney Magic has run 4-, 5- and 7-night trips there. The Port says Terminal 28 (2702 Harborside Drive) is primarily used by Disney, and some Disney sailings use Terminal 25, directly across from it. Confirm your terminal with Disney before you travel.',
+          'Here’s how Disney Cruise Line booking works with me:',
+        ],
+        bullets: [
+          'Tell me your dates, your budget and who’s going, including the kids’ ages.',
+          'I check the current Disney sailings from Galveston and compare cabins, parking and a pre-cruise hotel night.',
+          'You get 2–3 custom options within 3 days, with what’s included spelled out.',
+          'You pick one and complete the secure Enchanted Escapes Travel booking form. The supplier charges your card.',
+        ],
+      },
+      {
+        id: 'hotels',
         kicker: 'Hotels',
         h2: 'Your hotel night before a Galveston cruise',
         paragraphs: [
@@ -204,10 +250,12 @@ export const servicePages: ServicePage[] = [
         ],
       },
       {
+        id: 'how-i-plan-it',
         kicker: 'How I plan it',
         h2: 'How I plan your Galveston cruise',
         paragraphs: [
           'I compare sailings, cabins, parking and a pre-cruise hotel night, then keep the total in view so you can compare real numbers. I show what’s included and what costs extra before you book, so there are no surprises.',
+          'The cruise fare isn’t the whole bill. Cruises can add gratuities, excursions and travel to the port, plus parking and maybe a hotel night. Whether it’s Carnival, Royal Caribbean, Disney or another line sailing from Galveston, I put those extras next to the fare in every option.',
         ],
       },
     ],
@@ -221,6 +269,10 @@ export const servicePages: ServicePage[] = [
         'According to the Port of Galveston: Carnival, Royal Caribbean, Norwegian, Disney, Princess and MSC. They use four terminals (10, 16, 25 and 28), and which line uses which terminal can change, so confirm yours with your cruise line.',
       ],
       [
+        'Which terminal does each cruise line use in Galveston?',
+        'According to the Port: Carnival primarily uses Terminal 25, Disney primarily uses Terminal 28 (some sailings use Terminal 25), Royal Caribbean uses Terminal 10, Norwegian and MSC use Terminal 16, and Princess has select sailings at Terminal 25. Assignments can change, so confirm yours with your cruise line.',
+      ],
+      [
         'Do I need to reserve cruise parking at Galveston in advance?',
         'The Port strongly suggests it. If you do not reserve and there is space when you arrive, the Port accepts payment on site, but only by credit card. You can cancel a reservation online up to 24 hours before your sail date. Rates depend on the lot and date, so check the Port’s reservation page.',
       ],
@@ -232,6 +284,22 @@ export const servicePages: ServicePage[] = [
         'Should I stay in a hotel the night before my Galveston cruise?',
         'The Port suggests it if you are arriving a day or more early. Many Galveston Island hotels offer a shuttle to the port on departure day, but not all, and cost and schedules differ. I include a pre-cruise hotel night in your options when it makes sense, and I show whether a shuttle is available.',
       ],
+      [
+        'Can you book Carnival cruises from Galveston, Texas for me?',
+        'Yes. Tell me when you want to sail and your budget. After I have your signed service agreement and the $35 fee, I send 2–3 options within 3 days, and you finish with the secure Enchanted Escapes Travel booking form.',
+      ],
+      [
+        'Can you book Royal Caribbean cruises from Galveston, TX for me?',
+        'Yes. Share your dates, who’s going and your budget. Once I have your signed service agreement and the $35 fee, you’ll get 2–3 options within 3 days, then one secure Enchanted Escapes Travel booking form to finish.',
+      ],
+      [
+        'Does Disney Cruise Line sail from Galveston?',
+        'Yes. The Port lists Disney Cruise Line among the six cruise lines that sail from Galveston, and Disney Magic has run 4-, 5- and 7-night trips there. Dates change, so I check the current schedule before I send options.',
+      ],
+      [
+        'Do you charge to plan a cruise?',
+        'Yes. A flat, non-refundable $35 planning fee per trip covers your 2–3 custom options. It’s separate from your cruise cost, which you pay directly to the supplier. Please read the service agreement before you pay.',
+      ],
     ],
     sources: [
       { label: 'Port of Galveston: cruise terminals and port information', href: 'https://www.portofgalveston.com/cruise-parking/explore-the-port/' },
@@ -241,7 +309,6 @@ export const servicePages: ServicePage[] = [
     ],
     sourcesChecked: '2026-12-03',
     related: ['theme-park', 'all-inclusive', 'group-travel'],
-    relatedSlugs: ['carnival-cruises-from-galveston', 'royal-caribbean-cruises-from-galveston', 'disney-cruise-from-galveston'],
     cardTitle: 'Cruises from Galveston',
     cardBlurb: 'Carnival, Royal Caribbean, Norwegian, MSC and more. I compare sailings, cabins, parking and a hotel night, and for Houston-area travelers, a port you can drive to.',
   },
@@ -641,377 +708,6 @@ export const servicePages: ServicePage[] = [
     cardTitle: 'Group trips and reunions',
     cardBlurb: 'Traveling with friends, cousins, grandparents or a whole crowd? I compare options for the whole group and keep the details in one plan.',
   },
-
-  // ---------------------------------------------------------------------------------------------
-  // CRUISE SPOKES (Galveston). Facts come from the Port of Galveston's official pages.
-  // ---------------------------------------------------------------------------------------------
-  {
-    slug: 'disney-cruise-from-galveston',
-    published: true,
-    updated: '2026-12-03',
-    nav: 'cruises',
-    spoke: true,
-    pillar: 'Disney Cruise Line',
-    primaryKeyword: 'disney cruise from galveston',
-    secondaryKeywords: ['disney cruise line booking'],
-    title: 'Disney Cruise from Galveston on a Budget | Journeys by Jaz',
-    description:
-      'Planning a Disney cruise from Galveston? Jaz compares sailings, cabins, parking and a hotel night, then sends 2–3 options in 3 days. $35 fee per trip.',
-    h1: 'Disney cruise from Galveston, planned on your budget',
-    intro: [
-      'A Disney cruise from Galveston means Houston-area families can drive to the port instead of flying. The Port of Galveston is about an hour from Houston, and Disney Cruise Line sails from there.',
-      'I’m Jaz, and I plan cruises around real budgets. Share your dates and who’s going, and within 3 days you’ll get 2–3 custom options with everything spelled out.',
-    ],
-    serviceType: 'Cruise planning',
-    quickAnswer:
-      'Disney Cruise Line sails from the Port of Galveston, primarily from Terminal 28 (some sailings use Terminal 25), about an hour from Houston. Disney Magic has run 4-, 5- and 7-night trips there. I compare sailings, cabins, parking and a hotel night, and send 2–3 options within 3 days. The planning fee is $35 per trip.',
-    about: [
-      { type: 'Organization', name: 'Disney Cruise Line', url: 'https://disneycruise.disney.go.com/' },
-      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
-    ],
-    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
-    parentSlug: 'cruises-from-galveston',
-    glance: [
-      ['~1 hr', 'Drive from Houston to the Port of Galveston'],
-      ['Terminal 28', 'Where Disney primarily sails from, per the Port'],
-      ['$35', 'Planning fee per trip, separate from your cruise cost'],
-      ['3 days', 'Or less, until your 2–3 options arrive'],
-    ],
-    blocks: [
-      {
-        kicker: 'Why Galveston',
-        h2: 'Sailing Disney from Galveston instead of flying',
-        paragraphs: [
-          'Galveston is the only cruise homeport in Texas, according to the Port. If you live in or near Houston, that can mean driving to the ship instead of flying to a port in another state. Disney Magic has run 4-, 5- and 7-night trips from Galveston. Dates change, so I check the current schedule before I send options.',
-        ],
-        links: [{ slug: 'cruises-from-galveston', label: 'All cruises from Galveston' }],
-      },
-      {
-        kicker: 'Booking',
-        h2: 'Disney Cruise Line booking, step by step',
-        bullets: [
-          'Tell me your dates, your budget and who’s going, including the kids’ ages.',
-          'I check the current Disney sailings from Galveston and compare cabins, parking and a pre-cruise hotel night.',
-          'You get 2–3 custom options within 3 days, with what’s included spelled out.',
-          'You pick one and complete the secure Enchanted Escapes Travel booking form. The supplier charges your card.',
-        ],
-      },
-      {
-        kicker: 'Terminal',
-        h2: 'Which terminal Disney uses in Galveston',
-        paragraphs: [
-          'The Port says Terminal 28 (2702 Harborside Drive) is primarily used by Disney Cruise Line, and some Disney sailings use Terminal 25 (2502 Harborside Drive), which is directly across from it. Always confirm your terminal with Disney before you travel, because assignments can change.',
-        ],
-        note: 'Source: Port of Galveston, checked December 3, 2026.',
-      },
-      {
-        kicker: 'Parking',
-        h2: 'Parking for your Disney cruise',
-        paragraphs: [
-          'Parking for Terminals 25 and 28 includes lots a short walk from the terminals and economy lots with a free shuttle. The Port strongly suggests reserving in advance, and rates depend on the lot and the date, so check its reservation page for the current price. I add parking to your total so you see the whole picture.',
-          'You can drop your luggage at the terminal before you go park, and lots usually open at 9 a.m. on sailing days.',
-        ],
-        links: [{ slug: 'cruises-from-galveston', label: 'Parking lots by terminal' }],
-      },
-      {
-        kicker: 'Budget',
-        h2: 'Budgeting for a Disney cruise',
-        paragraphs: [
-          'Before you fall in love with a fare, look at the rest of the bill: gratuities, excursions, getting to the port, parking and maybe a hotel night. In each option I list what’s included and what costs extra, so you’re comparing totals, not just cabin prices.',
-          'Curious how Disney stacks up? I can line it up against other cruise lines sailing from Galveston on the same dates.',
-        ],
-        links: [
-          { slug: 'carnival-cruises-from-galveston', label: 'Carnival from Galveston' },
-          { slug: 'royal-caribbean-cruises-from-galveston', label: 'Royal Caribbean from Galveston' },
-        ],
-      },
-    ],
-    faqs: [
-      [
-        'Does Disney Cruise Line sail from Galveston?',
-        'Yes. The Port of Galveston lists Disney Cruise Line among the six cruise lines that sail from Galveston, and Disney Magic has run 4-, 5- and 7-night trips there. Dates change, so I check the current schedule before I send options.',
-      ],
-      [
-        'Which terminal does Disney use in Galveston?',
-        'According to the Port, Terminal 28 is primarily used by Disney Cruise Line, and some Disney sailings use Terminal 25. Confirm yours with Disney before you travel, because assignments can change.',
-      ],
-      [
-        'How far is Galveston from Houston?',
-        'About an hour by car. If you’re flying in, Houston Hobby (HOU) is about 45 minutes from the port and Bush Intercontinental (IAH) is about 1.5 hours, according to the Port.',
-      ],
-      [
-        'Do I need to reserve cruise parking in advance?',
-        'The Port strongly suggests it. You can cancel a reservation online up to 24 hours before your sail date, and the Port accepts credit cards only. Rates depend on the lot and date, so check the Port’s reservation page.',
-      ],
-      [
-        'How do I book Disney Cruise Line through you?',
-        'Send me your dates, budget and who’s going. Once I have your signed service agreement and the $35 fee, you get 2–3 custom options within 3 days. Pick one, then complete the secure Enchanted Escapes Travel booking form. I handle the booking and stay in touch before, during and after your trip.',
-      ],
-      [
-        'Do you charge to plan a Disney cruise?',
-        'There’s a flat $35 planning fee per trip, and it’s non-refundable. It pays for my research and your 2–3 custom options. Your cruise itself is paid to the supplier, not to me. Read the service agreement before you pay.',
-      ],
-    ],
-    sources: [
-      { label: 'Port of Galveston: cruise terminals and port information', href: 'https://www.portofgalveston.com/cruise-parking/explore-the-port/' },
-      { label: 'Port of Galveston: cruise parking reservations and lots', href: 'https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/' },
-      { label: 'Port of Galveston: arrival and departure guide', href: 'https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/' },
-    ],
-    sourcesChecked: '2026-12-03',
-    related: ['theme-park'],
-    relatedSlugs: ['cruises-from-galveston', 'carnival-cruises-from-galveston'],
-    cardTitle: 'Disney cruise from Galveston',
-    cardBlurb: 'Disney Cruise Line sails from Galveston. I compare sailings, cabins, parking and a hotel night.',
-  },
-  {
-    slug: 'carnival-cruises-from-galveston',
-    published: true,
-    updated: '2026-12-03',
-    nav: 'cruises',
-    spoke: true,
-    pillar: 'Carnival Cruise Line',
-    primaryKeyword: 'carnival cruises from galveston',
-    secondaryKeywords: ['carnival cruises from galveston port', 'carnival cruises from galveston texas'],
-    title: 'Carnival Cruises from Galveston on a Budget | Journeys by Jaz',
-    description:
-      'Planning Carnival cruises from Galveston? Jaz compares sailings, cabins, parking and a hotel night, then sends 2–3 options in 3 days. $35 fee per trip.',
-    h1: 'Carnival cruises from Galveston, planned on your budget',
-    intro: [
-      'Carnival cruises from Galveston let Houston-area travelers drive to the port instead of flying. The Port of Galveston is about an hour from Houston, and Carnival is one of the six cruise lines that sail from there.',
-      'I’m Jaz. Tell me when you’d like to sail and what you want to spend, and within 3 days you’ll get 2–3 custom options with what’s included spelled out.',
-    ],
-    serviceType: 'Cruise planning',
-    quickAnswer:
-      'Carnival cruises from Galveston primarily sail from Terminal 25 at the Port of Galveston, about an hour from Houston. The Port runs official parking lots near Terminals 25 and 28, with walking and free-shuttle options. I compare sailings, cabins, parking and a hotel night, and send 2–3 options within 3 days for a $35 planning fee per trip.',
-    about: [
-      { type: 'Organization', name: 'Carnival Cruise Line', url: 'https://www.carnival.com/' },
-      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
-    ],
-    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
-    parentSlug: 'cruises-from-galveston',
-    image: { src: '/img/gallery-cruise-ship.webp', alt: 'A Carnival cruise ship sailing past a cruise deck railing' },
-    glance: [
-      ['~1 hr', 'Drive from Houston to the Port of Galveston'],
-      ['Terminal 25', 'Where Carnival primarily sails from, per the Port'],
-      ['$35', 'Planning fee per trip, separate from your cruise cost'],
-      ['3 days', 'Or less, until your 2–3 options arrive'],
-    ],
-    blocks: [
-      {
-        kicker: 'Why Carnival',
-        h2: 'Carnival from Galveston, without the flight',
-        paragraphs: [
-          'Carnival is one of the cruise lines I mainly book. If you’re in the Houston area, sailing from Galveston can save you a flight, and the Port is about an hour from Houston. Dates and itineraries change, so I check the current schedule and compare sailings and cabins for your dates and budget.',
-        ],
-        links: [{ slug: 'cruises-from-galveston', label: 'All cruises from Galveston' }],
-      },
-      {
-        kicker: 'Terminal',
-        h2: 'Which terminal Carnival uses at the Galveston port',
-        paragraphs: [
-          'According to the Port, Terminal 25 (2502 Harborside Drive, previously Terminal 1) primarily serves Carnival Cruise Line, and it sits directly across the street from several cruise parking lots. Always confirm your terminal with Carnival before you travel, because assignments can change.',
-        ],
-        note: 'Source: Port of Galveston, checked December 3, 2026.',
-      },
-      {
-        kicker: 'Parking',
-        h2: 'Cruise parking near Terminal 25',
-        paragraphs: [
-          'The Port runs the official lots serving Terminals 25 and 28. It strongly suggests reserving online in advance, and rates depend on the lot and the date, so check its reservation page for the current price.',
-        ],
-        table: {
-          head: ['Lot', 'What it is', 'Walk or shuttle'],
-          rows: [
-            ['Express Lot', '680 uncovered spaces', 'Short walk, no shuttle'],
-            ['SMP Garage', '400 spaces on 6 levels, 6 ft 8 in clearance, top level uncovered', 'Short walk, no shuttle'],
-            ['Economy Lot A', '850 uncovered spaces', 'Free shuttle'],
-            ['Economy Lot B', '1,250 uncovered spaces', 'Free shuttle'],
-          ],
-        },
-        bullets: [
-          'Economy lot shuttles are free and run about every 5 to 7 minutes.',
-          'Only credit cards are accepted. You can cancel online up to 24 hours before your sail date.',
-        ],
-        note: 'Source: Port of Galveston, checked December 3, 2026. Details change, so confirm before you travel.',
-      },
-      {
-        kicker: 'Embarkation day',
-        h2: 'What embarkation day looks like',
-        bullets: [
-          'Arrive in the check-in slot your cruise line gives you.',
-          'Bring your cruise documents and a photo ID or passport.',
-          'You pass a quick security screening, and porters are available for your luggage.',
-          'You can drop your bags at the terminal before you park.',
-        ],
-      },
-      {
-        kicker: 'Budget',
-        h2: 'Keeping a Carnival cruise on budget',
-        paragraphs: [
-          'Carnival fares are only part of the picture. Gratuities, excursions, parking and a pre-cruise hotel night all add up, so I put them next to the fare in every option. That way you can decide what fits, and I’m happy to price a Carnival sailing against other lines leaving Galveston the same week.',
-        ],
-        links: [
-          { slug: 'royal-caribbean-cruises-from-galveston', label: 'Royal Caribbean from Galveston' },
-          { slug: 'disney-cruise-from-galveston', label: 'Disney from Galveston' },
-        ],
-      },
-    ],
-    faqs: [
-      [
-        'Do Carnival cruises sail from Galveston?',
-        'Yes. The Port of Galveston lists Carnival Cruise Line among the six cruise lines that sail from Galveston. Dates change, so I check the current schedule before I send options.',
-      ],
-      [
-        'Which terminal does Carnival use in Galveston?',
-        'According to the Port, Terminal 25 primarily serves Carnival. Confirm yours with Carnival before you travel, because assignments can change.',
-      ],
-      [
-        'Where do I park for a Carnival cruise in Galveston?',
-        'The Port’s official lots for Terminals 25 and 28 include the Express Lot and SMP Garage (a short walk) and Economy Lots A and B (free shuttle). The Port strongly suggests reserving in advance. Rates depend on the lot and date, so check its reservation page.',
-      ],
-      [
-        'Can you book Carnival cruises from Galveston, Texas for me?',
-        'Yes. Tell me when you want to sail and your budget. After I have your signed service agreement and the $35 fee, I send 2–3 options within 3 days, and you finish with the secure Enchanted Escapes Travel booking form.',
-      ],
-      [
-        'Do you charge to plan a Carnival cruise?',
-        'Planning is a flat $35 per trip, non-refundable, and it covers the comparing and your 2–3 custom options. The cruise fare goes to Carnival, not me. Please read the service agreement first.',
-      ],
-    ],
-    sources: [
-      { label: 'Port of Galveston: cruise terminals and port information', href: 'https://www.portofgalveston.com/cruise-parking/explore-the-port/' },
-      { label: 'Port of Galveston: cruise parking reservations and lots', href: 'https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/' },
-      { label: 'Port of Galveston: arrival and departure guide', href: 'https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/' },
-    ],
-    sourcesChecked: '2026-12-03',
-    related: ['group-travel'],
-    relatedSlugs: ['cruises-from-galveston', 'royal-caribbean-cruises-from-galveston'],
-    cardTitle: 'Carnival cruises from Galveston',
-    cardBlurb: 'Carnival primarily sails from Terminal 25. I compare sailings, cabins, parking and a hotel night.',
-  },
-  {
-    slug: 'royal-caribbean-cruises-from-galveston',
-    published: true,
-    updated: '2026-12-03',
-    nav: 'cruises',
-    spoke: true,
-    pillar: 'Royal Caribbean',
-    primaryKeyword: 'royal caribbean cruises from galveston',
-    secondaryKeywords: ['royal caribbean cruises from galveston tx'],
-    title: 'Royal Caribbean Cruises from Galveston | Journeys by Jaz',
-    description:
-      'Planning Royal Caribbean cruises from Galveston? Jaz compares sailings, cabins, parking and a hotel night. 2–3 options within 3 days. $35 fee per trip.',
-    h1: 'Royal Caribbean cruises from Galveston, planned on your budget',
-    intro: [
-      'Royal Caribbean cruises from Galveston let Houston-area travelers drive to the port instead of flying, and Royal Caribbean has its own terminal there. The Port of Galveston is about an hour from Houston.',
-      'I’m Jaz. Share your dates and your budget, and within 3 days I’ll send 2–3 custom options, with what’s included clearly spelled out.',
-    ],
-    serviceType: 'Cruise planning',
-    quickAnswer:
-      'Royal Caribbean cruises from Galveston sail from Terminal 10 at Pier 10, 1402 Harborside Drive, about an hour from Houston. The Port lists parking lots with walking and shuttle options, and many cruise lines offer airport transfers. I compare sailings, cabins and parking, and send 2–3 options within 3 days for a $35 planning fee per trip.',
-    about: [
-      { type: 'Organization', name: 'Royal Caribbean International', url: 'https://www.royalcaribbean.com/' },
-      { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
-    ],
-    contentLocation: { type: 'Place', name: 'Port of Galveston', url: 'https://www.portofgalveston.com/', address: { streetAddress: '123 Rosenberg Ave', addressLocality: 'Galveston', addressRegion: 'TX', postalCode: '77550', addressCountry: 'US' } },
-    parentSlug: 'cruises-from-galveston',
-    image: { src: '/img/cruises.webp', alt: 'Two large cruise ships docked side by side at a sunny port' },
-    glance: [
-      ['~1 hr', 'Drive from Houston to the Port of Galveston'],
-      ['Terminal 10', 'Royal Caribbean’s terminal, per the Port'],
-      ['$35', 'Planning fee per trip, separate from your cruise cost'],
-      ['3 days', 'Or less, until your 2–3 options arrive'],
-    ],
-    blocks: [
-      {
-        kicker: 'Why Royal Caribbean',
-        h2: 'Royal Caribbean from Galveston, without the flight',
-        paragraphs: [
-          'Royal Caribbean is one of the cruise lines I mainly book. If you’re in the Houston area, sailing from Galveston can save you a flight. Dates and itineraries change, so I check the current schedule and compare sailings and cabins for your dates and budget.',
-        ],
-        links: [{ slug: 'cruises-from-galveston', label: 'All cruises from Galveston' }],
-      },
-      {
-        kicker: 'Terminal 10',
-        h2: 'Royal Caribbean’s terminal at the Port of Galveston',
-        paragraphs: [
-          'Royal Caribbean sails from Terminal 10, at Pier 10 (1402 Harborside Drive). The Port calls it the newest cruise terminal in Galveston, the first Net-Zero Energy cruise terminal in the world and the first LEED Gold-certified terminal in Texas. It currently handles some of the largest Oasis-class ships.',
-          'The Port also notes that Terminal 10 is slightly farther from the central parking lots, so it’s worth looking at your parking options before sailing day. Always confirm your terminal with Royal Caribbean before you travel.',
-        ],
-        note: 'Source: Port of Galveston, checked December 3, 2026.',
-      },
-      {
-        kicker: 'Parking',
-        h2: 'Cruise parking for Terminal 10',
-        paragraphs: [
-          'The Port strongly suggests reserving online in advance, and rates depend on the lot and the date, so check its reservation page for the current price. Which lots have a shuttle can differ, so check the Port’s parking map when you reserve.',
-        ],
-        table: {
-          head: ['Lot', 'What it is'],
-          rows: [
-            ['North Premium Lot', '100 spaces, covered by solar panels, a short walk'],
-            ['North Lot', '550 uncovered spaces, covered walkways to the terminal'],
-            ['South Lot', '660-space economy lot, covered walkways, with a free shuttle option'],
-            ['Pier 10 and Pier 12 lots', 'Within walking distance of the terminal'],
-            ['Pier 14 lot and Terminal 16 garage', 'Reservable for Terminal 10 cruises, with a free shuttle for Terminal 10 guests'],
-          ],
-        },
-        note: 'Source: Port of Galveston, checked December 3, 2026. Details change, so confirm before you travel.',
-      },
-      {
-        kicker: 'Getting there',
-        h2: 'Getting to the port from the Houston airports',
-        paragraphs: [
-          'Houston Hobby (HOU) is the closest airport, about 45 minutes from the port, and Bush Intercontinental (IAH) is about 1.5 hours away. The Port says many cruise lines, including Royal Caribbean, offer direct transfers from the Houston airports that you can book in advance. Uber and Lyft also serve the port.',
-        ],
-      },
-      {
-        kicker: 'Budget',
-        h2: 'Keeping a Royal Caribbean cruise on budget',
-        paragraphs: [
-          'The ticket price is just the start. I add gratuities, excursions, your ride to Terminal 10 or your parking, and any hotel night to each option, so what you see is closer to what you’ll actually spend. Want a second opinion? I can compare Royal Caribbean with other lines sailing from Galveston on your dates.',
-        ],
-        links: [
-          { slug: 'carnival-cruises-from-galveston', label: 'Carnival from Galveston' },
-          { slug: 'disney-cruise-from-galveston', label: 'Disney from Galveston' },
-        ],
-      },
-    ],
-    faqs: [
-      [
-        'Does Royal Caribbean sail from Galveston?',
-        'Yes. The Port of Galveston lists Royal Caribbean International among the six cruise lines that sail from Galveston. Dates change, so I check the current schedule before I send options.',
-      ],
-      [
-        'Which terminal does Royal Caribbean use in Galveston?',
-        'According to the Port, Royal Caribbean sails from Terminal 10 at Pier 10, 1402 Harborside Drive. Confirm yours with Royal Caribbean before you travel, because assignments can change.',
-      ],
-      [
-        'Can I book an airport transfer to the Galveston cruise port?',
-        'The Port says many cruise lines, including Royal Caribbean, offer direct transfers from the Houston airports that you can book in advance. Taxis, Uber and Lyft also serve the port.',
-      ],
-      [
-        'Can you book Royal Caribbean cruises from Galveston, TX for me?',
-        'Yes. Share your dates, who’s going and your budget. Once I have your signed service agreement and the $35 fee, you’ll get 2–3 options within 3 days, then one secure Enchanted Escapes Travel booking form to finish.',
-      ],
-      [
-        'Do you charge to plan a Royal Caribbean cruise?',
-        'My fee is a flat $35 per trip and it’s non-refundable. That covers the research and your 2–3 custom options. The cruise itself is paid to the supplier. Please read the service agreement before paying.',
-      ],
-    ],
-    sources: [
-      { label: 'Port of Galveston: cruise terminals and port information', href: 'https://www.portofgalveston.com/cruise-parking/explore-the-port/' },
-      { label: 'Port of Galveston: cruise parking reservations and lots', href: 'https://www.portofgalveston.com/cruise-parking/cruise-parking-reservations/' },
-      { label: 'Port of Galveston: arrival and departure guide', href: 'https://www.portofgalveston.com/cruise-parking/arrival-departure-guide/' },
-      { label: 'Port of Galveston: cruise parking FAQs', href: 'https://www.portofgalveston.com/cruise-parking/faq/' },
-    ],
-    sourcesChecked: '2026-12-03',
-    related: ['group-travel'],
-    relatedSlugs: ['cruises-from-galveston', 'carnival-cruises-from-galveston'],
-    cardTitle: 'Royal Caribbean cruises from Galveston',
-    cardBlurb: 'Royal Caribbean sails from Terminal 10. I compare sailings, cabins, parking and a hotel night.',
-  },
-
 ];
 
 // ----- helpers ---------------------------------------------------------------------------------

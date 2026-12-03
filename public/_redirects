@@ -6,3 +6,10 @@
 /privacy-policy/ /privacy/ 301
 /terms-of-service /terms/ 301
 /terms-of-service/ /terms/ 301
+# Cruise-line pages were merged into one cruise page (as sections)
+/carnival-cruises-from-galveston /cruises-from-galveston/#carnival-cruises-from-galveston 301
+/carnival-cruises-from-galveston/ /cruises-from-galveston/#carnival-cruises-from-galveston 301
+/royal-caribbean-cruises-from-galveston /cruises-from-galveston/#royal-caribbean-cruises-from-galveston 301
+/royal-caribbean-cruises-from-galveston/ /cruises-from-galveston/#royal-caribbean-cruises-from-galveston 301
+/disney-cruise-from-galveston /cruises-from-galveston/#disney-cruise-from-galveston 301
+/disney-cruise-from-galveston/ /cruises-from-galveston/#disney-cruise-from-galveston 301

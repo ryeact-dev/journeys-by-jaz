@@ -36,8 +36,10 @@ The URL is `/<slug>/` (apex host, trailing slash).
 - Keep wording distinct between sibling pages (especially the cruise-line pages) to avoid duplicate content.
 
 ## Status (3 Dec 2026)
-Published: `cruises-from-galveston`. Drafts, ready for review: `disney-travel-agent`, `all-inclusive-vacation-planner`,
-`group-travel-reunions`, `disney-cruise-from-galveston`, `carnival-cruises-from-galveston`, `royal-caribbean-cruises-from-galveston`.
+Exactly four service pages (client decision): `cruises-from-galveston`, `disney-travel-agent`,
+`all-inclusive-vacation-planner`, `group-travel-reunions`. Related topics are sections of these pages, not separate pages
+(e.g. Carnival, Royal Caribbean and Disney Cruise Line are sections of the cruise page, with `id`s for deep links and an
+"On this page" list). The old line pages redirect to those sections (`public/_redirects`).
 
 ## SEO, AEO and GEO built into every service page
 - **SEO:** unique title (<=61 chars) and description (<=160), one H1, canonical on the apex host with trailing slash, OG/Twitter with a per-page 1200x630 image (`public/og/<slug>.jpg`), hreflang, parent breadcrumbs (visible and in schema), internal links between pillar and spokes, sitemap entry with `lastmod` and images, responsive images (`srcset`, explicit width/height, hero preloaded).
