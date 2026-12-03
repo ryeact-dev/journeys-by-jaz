@@ -68,18 +68,28 @@ const variants = ['dark', '', '', 'or'];
           </div>
           <div class="sp-body reveal" data-delay="100">
             {blk.paragraphs?.map((p) => <p>{p}</p>)}
-            {blk.bullets && <ul class="sp-list">{blk.bullets.map((b) => <li>{b}</li>)}</ul>}
             {blk.table && (
               <div class="sp-table-wrap"><table class="sp-table">
                 <thead><tr>{blk.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
                 <tbody>{blk.table.rows.map((r) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
               </table></div>
             )}
+            {blk.bullets && <ul class="sp-list">{blk.bullets.map((b) => <li>{b}</li>)}</ul>}
             {blk.note && <p class="sp-note">{blk.note}</p>}
           </div>
         </div>
       </section>
     ))}
+
+    {page.sources && (
+      <section class="sp-block">
+        <div class="wrap">
+          <h2 class="sp-related-h">Sources</h2>
+          <p class="sp-src-note">Facts on this page come from these official pages{page.sourcesChecked && <Fragment>, checked {new Date(page.sourcesChecked + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' })}</Fragment>}. Details change, so confirm before you travel.</p>
+          <ul class="sp-sources">{page.sources.map((src) => <li><a href={src.href} target="_blank" rel="noopener">{src.label}</a></li>)}</ul>
+        </div>
+      </section>
+    )}
 
     <!-- HOW IT WORKS -->
     <section id="how-it-works" class="sp-block">
