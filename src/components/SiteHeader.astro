@@ -1,6 +1,7 @@
 ---
 import Btn from './Btn.astro';
 import { serviceHref } from '../data/services';
+import { EMAIL, MAILTO } from '../data/site';
 interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const base = home ? '' : '/';
@@ -26,5 +27,5 @@ const items: [Parameters<typeof serviceHref>[0], string][] = [
     </div>
     <a href={`${base}#about`}>About Me</a>
   </nav>
-  <Btn href="tel:+17138870363" class="nav-phone" icon="phone">+1 713 887 0363</Btn>
+  <Btn href={MAILTO} class="nav-cta" icon="mail"><span class="cta-long">{EMAIL}</span><span class="cta-short">Email Me</span></Btn>
 </header>

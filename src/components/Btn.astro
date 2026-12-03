@@ -1,5 +1,5 @@
 ---
-interface Props { href?: string; variant?: 'dark' | 'light' | 'out' | 'ghost' | 'accent'; icon?: 'plane' | 'phone' | 'none'; class?: string; }
+interface Props { href?: string; variant?: 'dark' | 'light' | 'out' | 'ghost' | 'accent'; icon?: 'plane' | 'phone' | 'mail' | 'none'; class?: string; }
 const { href = '#', variant = 'dark', icon = 'plane', class: cls = '' } = Astro.props;
 ---
 <a href={href} class:list={['btn', variant, cls]}>
@@ -8,6 +8,9 @@ const { href = '#', variant = 'dark', icon = 'plane', class: cls = '' } = Astro.
   )}
   {icon === 'phone' && (
     <svg class="ico ico-phone" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg>
+  )}
+  {icon === 'mail' && (
+    <svg class="ico ico-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>
   )}
   <span class="btn-t"><slot /></span>
 </a>

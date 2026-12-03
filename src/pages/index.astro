@@ -8,7 +8,7 @@ import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import Faq from '../components/Faq.astro';
 import { serviceHref, type NavKey } from '../data/services';
-import { PLAN_URL, TITLE, DESCRIPTION, kinds, steps, covers, who, faqs } from '../data/site';
+import { MAILTO, PLAN_URL, TITLE, DESCRIPTION, kinds, steps, covers, who, faqs } from '../data/site';
 
 const plan = PLAN_URL;
 
@@ -41,7 +41,7 @@ const stats = [
           <p>I’m Jaz, a personal vacation planner and travel agent for budget-friendly trips: cruises (especially from Galveston), Disney, all-inclusive resorts and more. Share your dates and budget, and within 3 days you’ll get 2–3 custom options with everything spelled out.</p>
           <div class="row">
             <Btn href={plan} variant="light">Plan My Trip</Btn>
-            <Btn href="tel:+17138870363" variant="ghost" icon="phone">Call Me</Btn>
+            <Btn href={MAILTO} variant="ghost" icon="mail">Email Me</Btn>
           </div>
           <div class="fee-note">$35 planning fee per trip · Options within 3 days · No pressure</div>
         </div>

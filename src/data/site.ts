@@ -2,6 +2,7 @@
 export const SITE = 'https://journeysbyjaz.com';
 export const NAME = 'Journeys by Jaz';
 export const EMAIL = 'journeysbyjaz@gmail.com';
+export const MAILTO = `mailto:journeysbyjaz@gmail.com?subject=${encodeURIComponent('Planning a trip')}`;
 export const PHONE_E164 = '+17138870363';
 export const PHONE_DISPLAY = '(713) 887-0363';
 export const PLAN_URL = 'https://go.journeysbyjaz.com/join-the-travel-list';

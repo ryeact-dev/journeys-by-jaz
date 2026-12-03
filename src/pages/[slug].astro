@@ -6,7 +6,7 @@ import Btn from '../components/Btn.astro';
 import SectionHead from '../components/SectionHead.astro';
 import Faq from '../components/Faq.astro';
 import ServiceJsonLd from '../components/ServiceJsonLd.astro';
-import { PLAN_URL, steps, kinds } from '../data/site';
+import { MAILTO, PLAN_URL, steps, kinds } from '../data/site';
 import { visiblePages, validateServicePage, serviceHref, type ServicePage, type NavKey } from '../data/services';
 
 export function getStaticPaths() {
@@ -40,7 +40,7 @@ const variants = ['dark', '', '', 'or'];
           <div class="sp-intro">{page.intro.map((p) => <p>{p}</p>)}</div>
           <div class="row">
             <Btn href={PLAN_URL} variant="light">Plan My Trip</Btn>
-            <Btn href="tel:+17138870363" variant="ghost" icon="phone">Call Me</Btn>
+            <Btn href={MAILTO} variant="ghost" icon="mail">Email Me</Btn>
           </div>
           <div class="fee-note">$35 planning fee per trip · Options within 3 days · No pressure</div>
         </div>
