@@ -26,3 +26,15 @@ The URL is `/<slug>/` (apex host, trailing slash).
 - [ ] No promises ("cheapest", "best price"), no "official/authorized" as Jaz's own title
 - [ ] FAQ answers are real, not filler
 - [ ] Jaz reviewed and approved
+
+## Extra fields (added with the first 7 pages)
+- `spoke: true`: a page that hangs off a pillar (e.g. one cruise line). The nav and home card keep pointing to the pillar page; spokes are listed under "Cruise guides" in `llms.txt`.
+- `relatedSlugs`: cross-link cards to other pages by slug. `blocks[].links`: inline links under a block. Both only render for pages that are published (or visible in draft mode), so you never ship a link to an unpublished page.
+- `cardTitle` / `cardBlurb`: how this page appears when another page links to it.
+- `sources` / `sourcesChecked`: renders a "Sources" list with the date the facts were checked.
+- Keyword checks treat hyphens and spaces the same ("all-inclusive" matches "all inclusive").
+- Keep wording distinct between sibling pages (especially the cruise-line pages) to avoid duplicate content.
+
+## Status (3 Dec 2026)
+Published: `cruises-from-galveston`. Drafts, ready for review: `disney-travel-agent`, `all-inclusive-vacation-planner`,
+`group-travel-reunions`, `disney-cruise-from-galveston`, `carnival-cruises-from-galveston`, `royal-caribbean-cruises-from-galveston`.

@@ -1,4 +1,4 @@
-import { serviceHref } from '../data/services';
+import { serviceHref, publishedPages, pageAbsUrl } from '../data/services';
 import { SITE, NAME, EMAIL, PHONE_DISPLAY, PLAN_URL, DESCRIPTION, kinds } from '../data/site';
 
 
@@ -18,7 +18,7 @@ Key facts:
 ## Services
 ${kinds.map(([t, d, , , key]) => { const h = serviceHref(key as any, true); return `- [${t}](${SITE}${h.startsWith('#') ? '/' + h : h}): ${d}`; }).join('\n')}
 
-## How it works and pricing
+${publishedPages().filter((p) => p.spoke).length ? '## Cruise guides\n' + publishedPages().filter((p) => p.spoke).map((p) => `- [${p.cardTitle}](${pageAbsUrl(p)}): ${p.cardBlurb}`).join('\n') + '\n\n' : ''}## How it works and pricing
 - [How to plan a vacation on a budget in 3 steps](${SITE}/#how-it-works): Tell Jaz your dates, budget and travelers; she researches; you choose and book through a secure Enchanted Escapes Travel form.
 - [What the $35 planning fee covers](${SITE}/#planning-fee): 2–3 custom options, delivery within 3 days, honest advice, a personal contact before, during and after the trip, booking handled for you, and a travel insurance quote.
 - [Start planning (join the travel list)](${PLAN_URL}): The form to share dates and budget and begin.

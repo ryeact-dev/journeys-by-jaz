@@ -7,7 +7,7 @@ import SectionHead from '../components/SectionHead.astro';
 import Faq from '../components/Faq.astro';
 import ServiceJsonLd from '../components/ServiceJsonLd.astro';
 import { MAILTO, PLAN_URL, steps, kinds } from '../data/site';
-import { visiblePages, validateServicePage, serviceHref, type ServicePage, type NavKey } from '../data/services';
+import { visiblePages, validateServicePage, serviceHref, pageBySlug, pageUrl, type ServicePage } from '../data/services';
 
 export function getStaticPaths() {
   return visiblePages().map((page) => {
@@ -17,10 +17,18 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props as { page: ServicePage };
-const cards = page.related.map((key) => {
+const navCards = (page.related ?? []).map((key) => {
   const k = kinds.find((x) => x[4] === key)!;
   return { key, title: k[0], blurb: k[1], href: serviceHref(key, false) };
 });
+// Cross-links only to pages that are visible (published in production)
+const slugCards = (page.relatedSlugs ?? [])
+  .map((sl) => pageBySlug(sl))
+  .filter((p): p is ServicePage => !!p)
+  .map((p) => ({ key: p.slug, title: p.cardTitle, blurb: p.cardBlurb, href: pageUrl(p) }));
+const cards = [...slugCards, ...navCards];
+const blockLinks = (blk: ServicePage['blocks'][number]) =>
+  (blk.links ?? []).map((l) => ({ label: l.label, p: pageBySlug(l.slug) })).filter((l) => l.p).map((l) => ({ label: l.label, href: pageUrl(l.p!) }));
 const updatedLabel = new Date(page.updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const variants = ['dark', '', '', 'or'];
 ---
@@ -75,6 +83,7 @@ const variants = ['dark', '', '', 'or'];
             )}
             {blk.bullets && <ul class="sp-list">{blk.bullets.map((b) => <li>{b}</li>)}</ul>}
             {blk.note && <p class="sp-note">{blk.note}</p>}
+            {blockLinks(blk).length > 0 && <p class="sp-links">{blockLinks(blk).map((l) => <a href={l.href}>{l.label} →</a>)}</p>}
           </div>
         </div>
       </section>
