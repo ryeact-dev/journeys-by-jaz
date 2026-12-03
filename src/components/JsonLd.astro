@@ -5,13 +5,12 @@ import {
 } from '../data/site';
 
 const id = (frag: string) => `${SITE}/#${frag}`;
-const serviceIds = ['theme-park', 'cruises', 'all-inclusive', 'group-travel'];
-const serviceTypes = [
-  'Theme-park vacation planning',
-  'Cruise planning',
-  'All-inclusive resort planning',
-  'Group travel and reunion planning',
-];
+const serviceTypeByKey: Record<string, string> = {
+  cruises: 'Cruise planning',
+  'theme-park': 'Theme-park vacation planning',
+  'all-inclusive': 'All-inclusive resort planning',
+  'group-travel': 'Group travel and reunion planning',
+};
 
 const logo = {
   '@type': 'ImageObject',
@@ -44,7 +43,7 @@ const feeOffer = {
   '@id': id('planning-fee-offer'),
   name: 'Vacation planning fee',
   description:
-    'Flat, non-refundable $35 planning fee covering 2–3 custom vacation options within 3 days. Separate from travel costs, which are paid directly to the supplier.',
+    'Flat, non-refundable $35 planning fee per trip, covering 2–3 custom vacation options within 3 days. Separate from travel costs, which are paid directly to the supplier.',
   price: '35',
   priceCurrency: 'USD',
   url: PLAN_URL,
@@ -52,13 +51,13 @@ const feeOffer = {
   eligibleRegion: { '@type': 'Country', name: 'United States' },
 };
 
-const services = kinds.map(([name, desc], i) => ({
+const services = kinds.map(([name, desc, , , key]) => ({
   '@type': 'Service',
-  '@id': id(`service-${serviceIds[i]}`),
+  '@id': id(`service-${key}`),
   name,
-  serviceType: serviceTypes[i],
+  serviceType: serviceTypeByKey[key],
   description: desc,
-  url: `${SITE}/#${serviceIds[i]}`,
+  url: `${SITE}/#${key}`,
   provider: { '@id': id('organization') },
   areaServed: [
     { '@type': 'City', name: 'Houston' },
@@ -90,11 +89,12 @@ const organization: Record<string, unknown> = {
     { '@type': 'Country', name: 'United States' },
   ],
   knowsAbout: [
+    'Cruises from the Port of Galveston',
+    'Mainstream cruise lines',
     'Walt Disney World vacations',
     'Disneyland vacations',
     'Universal Orlando vacations',
     'Disney Cruise Line',
-    'Cruises from the Port of Galveston',
     'All-inclusive resorts in Mexico and the Caribbean',
     'Group travel and family reunions',
     'Budget vacation planning',
@@ -203,7 +203,7 @@ const faq = {
 const howTo = {
   '@type': 'HowTo',
   '@id': id('howto'),
-  name: 'How to plan a Disney vacation on a budget in 3 steps',
+  name: 'How to plan a vacation on a budget in 3 steps',
   description: 'Tell Jaz your dates and budget, she researches 2–3 custom options, then you choose and book.',
   totalTime: 'P3D',
   estimatedCost: { '@type': 'MonetaryAmount', currency: 'USD', value: '35' },

@@ -17,10 +17,9 @@ export function getStaticPaths() {
 }
 
 const { page } = Astro.props as { page: ServicePage };
-const navOrder: NavKey[] = ['theme-park', 'cruises', 'all-inclusive', 'group-travel'];
 const cards = page.related.map((key) => {
-  const i = navOrder.indexOf(key);
-  return { key, title: kinds[i][0], blurb: kinds[i][1], href: serviceHref(key, false) };
+  const k = kinds.find((x) => x[4] === key)!;
+  return { key, title: k[0], blurb: k[1], href: serviceHref(key, false) };
 });
 const updatedLabel = new Date(page.updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const variants = ['dark', '', '', 'or'];
@@ -43,7 +42,7 @@ const variants = ['dark', '', '', 'or'];
             <Btn href={PLAN_URL} variant="light">Plan My Trip</Btn>
             <Btn href="tel:+17138870363" variant="ghost" icon="phone">Call Me</Btn>
           </div>
-          <div class="fee-note">$35 planning fee · Options in 3 days · No pressure</div>
+          <div class="fee-note">$35 planning fee per trip · Options within 3 days · No pressure</div>
         </div>
         {page.image && <div class="sp-hero-img"><img src={page.image.src} alt={page.image.alt} width="1210" height="707" fetchpriority="high" /></div>}
       </div>
@@ -139,7 +138,7 @@ const variants = ['dark', '', '', 'or'];
 
     <!-- CTA -->
     <section class="cta">
-      <h2 class="words">Tell me your budget. Get your options in 3 days.</h2>
+      <h2 class="words">Tell me your budget. Get your options within 3 days.</h2>
       <div class="reveal"><Btn href={PLAN_URL} variant="accent">Plan My Trip</Btn></div>
     </section>
   </main>

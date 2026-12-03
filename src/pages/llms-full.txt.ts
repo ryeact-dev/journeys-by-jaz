@@ -8,10 +8,10 @@ export function GET() {
 Source: ${SITE}/ · Last updated: ${LAST_MOD} · Contact: ${PHONE_DISPLAY}, ${EMAIL} · Start planning: ${PLAN_URL}
 
 ## Overview
-Journeys by Jaz is a vacation planner and travel agent for Disney, Universal Orlando, all-inclusive resort, cruise and group trips. For a $35 planning fee, Jaz researches and sends 2–3 custom options in 3 days, with what is included clearly listed. Jaz works online with Houston-area travelers and is affiliated with Enchanted Escapes Travel in Cypress, Texas.
+Journeys by Jaz is a vacation planner and travel agent for budget-friendly cruises (especially from Galveston), Disney, Universal Orlando, all-inclusive resort and group trips, and trips all over. For a $35 planning fee per trip, Jaz researches and sends 2–3 custom options within 3 days, with what is included clearly listed. Jaz works online with Houston-area travelers and is affiliated with Enchanted Escapes Travel in Cypress, Texas.
 
 Headline: Vacations planned around your budget. Planned for you.
-Tagline: I’m Jaz, a personal vacation planner and travel agent. Tell me your dates and your budget, and in 3 days you’ll get 2–3 custom options with everything included spelled out. $35 planning fee · Options in 3 days · No pressure.
+Tagline: I’m Jaz, a personal vacation planner and travel agent for budget-friendly trips. Share your dates and your budget, and within 3 days you’ll get 2–3 custom options with everything spelled out. $35 planning fee per trip · Options within 3 days · No pressure.
 
 ## Planning a vacation shouldn’t feel like a second job
 Between park tickets, resort rooms, cabins and payment dates, one trip can mean twenty open tabs. Jaz compares the options, keeps the total in view and handles the booking, so you can spend your time looking forward to the trip. Whether it’s a theme-park week, a cruise, an all-inclusive escape, a couples getaway or a trip with friends or family, you get a plan built around your budget.
@@ -19,7 +19,7 @@ Between park tickets, resort rooms, cabins and payment dates, one trip can mean 
 ## Vacations Jaz plans for every kind of traveler
 ${kinds.map(([t, d]) => `### ${t}\n${d}`).join('\n\n')}
 
-## How to plan a Disney vacation on a budget in 3 steps
+## How to plan a vacation on a budget in 3 steps
 ${steps.map(([n, t, d]) => `${Number(n)}. **${t}**: ${d}`).join('\n')}
 
 ## What the $35 vacation planning fee covers

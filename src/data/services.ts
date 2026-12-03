@@ -72,18 +72,18 @@ export const servicePages: ServicePage[] = [
     ],
     title: 'Cruises from Galveston: Planned Around Your Budget | Journeys by Jaz',
     description:
-      'Planning cruises from Galveston? Jaz compares ships, cabins, parking and a pre-cruise hotel night, and sends 2–3 custom options in 3 days for a $35 planning fee.',
+      'Planning cruises from Galveston? Jaz compares ships, cabins, parking and a hotel night, then sends 2–3 custom options within 3 days. $35 planning fee per trip.',
     h1: 'Cruises from Galveston, planned around your budget',
     intro: [
       'Cruises from Galveston let Houston-area travelers drive to the port instead of flying. The Port of Galveston is about an hour from Houston, and several cruise lines sail from it.',
-      'I’m Jaz, a vacation planner and travel agent. Tell me your dates and your budget, and in 3 days you’ll get 2–3 custom options with what’s included spelled out.',
+      'I’m Jaz, a vacation planner and travel agent. Share your dates and your budget, and within 3 days you’ll get 2–3 custom options with what’s included spelled out.',
     ],
     serviceType: 'Cruise planning',
     image: undefined,
     glance: [
       ['~1 hr', 'Drive from Houston to the Port of Galveston'],
       ['6', 'Cruise lines sail from Galveston, per the Port'],
-      ['$35', 'Planning fee, separate from your cruise cost'],
+      ['$35', 'Planning fee per trip, separate from your cruise cost'],
       ['3 days', 'Until your 2–3 options arrive'],
     ],
     blocks: [

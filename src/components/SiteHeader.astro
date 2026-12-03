@@ -5,10 +5,10 @@ interface Props { home?: boolean }
 const { home = false } = Astro.props;
 const base = home ? '' : '/';
 const items: [Parameters<typeof serviceHref>[0], string][] = [
-  ['all-inclusive', 'All-inclusive Resorts'],
   ['cruises', 'Cruises'],
-  ['group-travel', 'Group Travel'],
   ['theme-park', 'Theme-park Vacation'],
+  ['all-inclusive', 'All-inclusive Resorts'],
+  ['group-travel', 'Group Travel'],
 ];
 ---
 <header class="nav">
