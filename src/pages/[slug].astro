@@ -32,7 +32,6 @@ const blockLinks = (blk: ServicePage['blocks'][number]) =>
   (blk.links ?? []).map((l) => ({ label: l.label, p: pageBySlug(l.slug) })).filter((l) => l.p).map((l) => ({ label: l.label, href: pageUrl(l.p!) }));
 const updatedLabel = new Date(page.updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
 const variants = ['dark', '', '', 'or'];
-const tocItems = page.blocks.filter((b) => b.id).map((b) => ({ id: b.id!, label: b.kicker ?? b.h2 }));
 const parent = page.parentSlug ? pageBySlug(page.parentSlug) : undefined;
 const ogImage = `/og/${page.slug}.jpg`;
 const heroSizes = '(max-width: 900px) 92vw, 503px';
@@ -65,13 +64,6 @@ const heroSizes = '(max-width: 900px) 92vw, 503px';
     <section class="sp-quick">
       <div class="wrap"><div class="sp-quick-in"><b>The quick answer</b><p>{page.quickAnswer}</p></div></div>
     </section>
-
-    {tocItems.length >= 6 && (
-      <nav class="sp-toc wrap" aria-label="On this page">
-        <b>On this page</b>
-        <ul>{tocItems.map((t) => <li><a href={`#${t.id}`}>{t.label}</a></li>)}</ul>
-      </nav>
-    )}
 
     <!-- AT A GLANCE -->
     <section class="sp-glance">

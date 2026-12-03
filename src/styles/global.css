@@ -451,8 +451,3 @@ section[id],.exp-c[id]{scroll-margin-top:110px}
 .nf li a{color:var(--teal);font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .nf-h2{font-size:15px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 16px}
 
-.sp-toc{margin-top:26px}
-.sp-toc b{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:12px}
-.sp-toc ul{display:flex;flex-wrap:wrap;gap:10px}
-.sp-toc a{display:inline-block;padding:9px 16px;border-radius:999px;background:var(--soft);font-size:15px;font-weight:500;transition:background .25s,color .25s}
-.sp-toc a:hover{background:var(--teal-soft);color:var(--teal)}
