@@ -56,7 +56,7 @@ export interface ServicePage {
 export const servicePages: ServicePage[] = [
   {
     slug: 'cruises-from-galveston',
-    published: false,
+    published: true,
     updated: '2026-12-03',
     nav: 'cruises',
     pillar: 'Cruise planning',
