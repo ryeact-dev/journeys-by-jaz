@@ -1,0 +1,30 @@
+---
+import Btn from './Btn.astro';
+import { serviceHref } from '../data/services';
+interface Props { home?: boolean }
+const { home = false } = Astro.props;
+const base = home ? '' : '/';
+const items: [Parameters<typeof serviceHref>[0], string][] = [
+  ['all-inclusive', 'All-inclusive Resorts'],
+  ['cruises', 'Cruises'],
+  ['group-travel', 'Group Travel'],
+  ['theme-park', 'Theme-park Vacation'],
+];
+---
+<header class="nav">
+  <a class="logo" href={home ? '#top' : '/'} aria-label="Journeys by Jaz, home"><img src="/img/logo.webp" alt="" width="56" height="56" /><span class="brand">Journeys by Jaz</span></a>
+  <button class="burger" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  <nav class="links" aria-label="Main">
+    <a href={home ? '#top' : '/'}>Home</a>
+    <div class="dd">
+      <button class="dd-b" aria-expanded="false" aria-haspopup="true">Services
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+      </button>
+      <ul class="dd-m">
+        {items.map(([key, label]) => <li><a href={serviceHref(key, home)}>{label}</a></li>)}
+      </ul>
+    </div>
+    <a href={`${base}#about`}>About Me</a>
+  </nav>
+  <Btn href="tel:+17138870363" class="nav-phone" icon="phone">+1 713 887 0363</Btn>
+</header>

@@ -1,0 +1,138 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import Btn from '../components/Btn.astro';
+import SectionHead from '../components/SectionHead.astro';
+import Faq from '../components/Faq.astro';
+import ServiceJsonLd from '../components/ServiceJsonLd.astro';
+import { PLAN_URL, steps, kinds } from '../data/site';
+import { visiblePages, validateServicePage, serviceHref, type ServicePage, type NavKey } from '../data/services';
+
+export function getStaticPaths() {
+  return visiblePages().map((page) => {
+    validateServicePage(page);
+    return { params: { slug: page.slug }, props: { page } };
+  });
+}
+
+const { page } = Astro.props as { page: ServicePage };
+const navOrder: NavKey[] = ['theme-park', 'cruises', 'all-inclusive', 'group-travel'];
+const cards = page.related.map((key) => {
+  const i = navOrder.indexOf(key);
+  return { key, title: kinds[i][0], blurb: kinds[i][1], href: serviceHref(key, false) };
+});
+const updatedLabel = new Date(page.updated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+const variants = ['dark', '', '', 'or'];
+---
+<Base title={page.title} description={page.description} path={`/${page.slug}/`} noindex={!page.published} image={page.image?.src} imageAlt={page.image?.alt}>
+  <ServiceJsonLd slot="head" page={page} />
+  {!page.published && <div class="draft-banner">DRAFT: not published. Hidden from search, sitemap and navigation until <code>published: true</code>.</div>}
+  <SiteHeader />
+
+  <main id="top">
+    <!-- HERO -->
+    <div class="sp-hero">
+      <div class="sp-hero-in">
+        <div class="sp-hero-t">
+          <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span aria-hidden="true">›</span><span>{page.pillar}</span></nav>
+          <div class="eyebrow h-in">{page.pillar}</div>
+          <h1>{page.h1}</h1>
+          <div class="sp-intro">{page.intro.map((p) => <p>{p}</p>)}</div>
+          <div class="row">
+            <Btn href={PLAN_URL} variant="light">Plan My Trip</Btn>
+            <Btn href="tel:+17138870363" variant="ghost" icon="phone">Call Me</Btn>
+          </div>
+          <div class="fee-note">$35 planning fee · Options in 3 days · No pressure</div>
+        </div>
+        {page.image && <div class="sp-hero-img"><img src={page.image.src} alt={page.image.alt} width="1210" height="707" fetchpriority="high" /></div>}
+      </div>
+    </div>
+
+    <!-- AT A GLANCE -->
+    <section class="sp-glance">
+      <div class="wrap stats">
+        {page.glance.map(([v, l], i) => (
+          <div class:list={['stat reveal', variants[i % 4]]} data-delay={i * 100}><b>{v}</b><span>{l}</span></div>
+        ))}
+      </div>
+    </section>
+
+    <!-- CONTENT BLOCKS -->
+    {page.blocks.map((blk, i) => (
+      <section class="sp-block">
+        <div class="wrap sp-grid">
+          <div class="sp-head">
+            {blk.kicker && <div class="kicker reveal"><i>{String(i + 1).padStart(2, '0')}/</i><span>{blk.kicker}</span></div>}
+            <h2 class="words">{blk.h2}</h2>
+          </div>
+          <div class="sp-body reveal" data-delay="100">
+            {blk.paragraphs?.map((p) => <p>{p}</p>)}
+            {blk.bullets && <ul class="sp-list">{blk.bullets.map((b) => <li>{b}</li>)}</ul>}
+            {blk.table && (
+              <div class="sp-table-wrap"><table class="sp-table">
+                <thead><tr>{blk.table.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>{blk.table.rows.map((r) => <tr>{r.map((c, j) => (j === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>)}</tbody>
+              </table></div>
+            )}
+            {blk.note && <p class="sp-note">{blk.note}</p>}
+          </div>
+        </div>
+      </section>
+    ))}
+
+    <!-- HOW IT WORKS -->
+    <section id="how-it-works" class="sp-block">
+      <div class="wrap">
+        <SectionHead n={String(page.blocks.length + 1).padStart(2, '0')} kicker="How it works">
+          <Fragment slot="title">Three easy steps to your plan</Fragment>
+          <p>Tell me your budget and dates. I’ll do the comparing.</p>
+          <Btn href={PLAN_URL}>Plan My Trip</Btn>
+        </SectionHead>
+        <div class="diff diff-3">
+          {steps.map(([n, t, d, c], i) => (
+            <div class:list={['diff-c reveal', c]} data-delay={i * 140}>
+              <span class="num">{n}</span>
+              <div><h3>{t}</h3><p>{d}</p></div>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="sp-block">
+      <div class="wrap">
+        <SectionHead n={String(page.blocks.length + 2).padStart(2, '0')} kicker="FAQs">
+          <Fragment slot="title">Frequently asked questions</Fragment>
+          <p>Straight answers before you plan.</p>
+        </SectionHead>
+        <Faq items={page.faqs} />
+      </div>
+    </section>
+
+    <!-- RELATED -->
+    {cards.length > 0 && (
+      <section class="sp-block">
+        <div class="wrap">
+          <h2 class="sp-related-h">More ways I can plan your trip</h2>
+          <div class="sp-related">
+            {cards.map((c) => (
+              <a class="sp-rel reveal" href={c.href}><h3>{c.title}</h3><p>{c.blurb}</p><span class="sp-rel-go">Explore →</span></a>
+            ))}
+          </div>
+        </div>
+      </section>
+    )}
+
+    <p class="sp-meta wrap">Last updated {updatedLabel}.{page.reviewedByJaz && <Fragment> Reviewed by <a href="/#about">Jaz</a>, independent travel advisor.</Fragment>}</p>
+
+    <!-- CTA -->
+    <section class="cta">
+      <h2 class="words">Tell me your budget. Get your options in 3 days.</h2>
+      <div class="reveal"><Btn href={PLAN_URL} variant="accent">Plan My Trip</Btn></div>
+    </section>
+  </main>
+
+  <SiteFooter />
+</Base>

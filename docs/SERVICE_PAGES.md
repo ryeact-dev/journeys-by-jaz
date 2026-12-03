@@ -1,0 +1,28 @@
+# Service pages: how to add one
+
+Pages live in `src/data/services.ts` (one entry per page). The template is `src/pages/[slug].astro`.
+The URL is `/<slug>/` (apex host, trailing slash).
+
+## Add a page
+1. Copy an entry in `servicePages`, set a new `slug`, `nav` (which home section it belongs to) and `primaryKeyword`.
+2. Keyword rule (from the keyword map): **one primary keyword per page**, used once each in the
+   `title`, `description`, `h1` and the first `intro` paragraph. Secondaries go in a section or FAQ, once each. No stuffing.
+3. Write the content from Jaz's first-hand knowledge. Do not copy third-party blogs. Do not put prices that change
+   (parking, fares) on the page; link to the official source and date-stamp with `updated`.
+4. Preview drafts: `npm run dev`, or `npm run build:drafts && npm run preview`. Drafts are `noindex`, excluded from the sitemap,
+   `llms.txt` and the nav, and show a red DRAFT banner.
+5. When Jaz approves: set `reviewedByJaz: true` (shows "Reviewed by Jaz"), update `updated`, then `published: true`.
+   The build **fails** if a published page still has `[TODO` text, is missing its primary keyword in the
+   title, description, H1 or first paragraph, or has no FAQs.
+
+## What publishing does automatically
+- Page appears at `/<slug>/` with Service, FAQPage, BreadcrumbList and WebPage JSON-LD.
+- Added to `sitemap.xml` and `llms.txt`.
+- The Services menu and the matching home card link to the page ("Learn more →").
+
+## Checklist before publishing
+- [ ] Primary keyword in title, description, H1, first paragraph (once each)
+- [ ] Facts verified on official sources (Port of Galveston, cruise line, Disney) and dated
+- [ ] No promises ("cheapest", "best price"), no "official/authorized" as Jaz's own title
+- [ ] FAQ answers are real, not filler
+- [ ] Jaz reviewed and approved

@@ -1,0 +1,9 @@
+---
+interface Props { items: [string, string][] }
+const { items } = Astro.props;
+---
+<div class="faq">
+  {items.map(([q, a], i) => (
+    <details class="reveal" data-delay={Math.min(i, 4) * 60}><summary><h3>{q}</h3></summary><div class="faq-a"><p>{a}</p></div></details>
+  ))}
+</div>

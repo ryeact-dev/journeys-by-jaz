@@ -1,4 +1,5 @@
 import { SITE, LAST_MOD, kinds } from '../data/site';
+import { publishedPages, pageAbsUrl } from '../data/services';
 
 const images: [string, string, string][] = [
   ['/og-image.jpg', 'Journeys by Jaz: a cruise ship docked under a deep blue sky', 'Houston vacation planner and travel agent'],
@@ -17,6 +18,9 @@ const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replac
 export function GET() {
   const imgXml = images
     .map(([p, caption, title]) => `    <image:image>\n      <image:loc>${SITE}${p}</image:loc>\n      <image:caption>${esc(caption)}</image:caption>\n      <image:title>${esc(title)}</image:title>\n    </image:image>`)
+    .join('\n');
+  const servicesXml = publishedPages()
+    .map((p) => `  <url>\n    <loc>${pageAbsUrl(p)}</loc>\n    <lastmod>${p.updated}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>0.8</priority>\n  </url>`)
     .join('\n');
   const body = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
@@ -39,7 +43,7 @@ ${imgXml}
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>
-</urlset>
+${servicesXml ? servicesXml + '\n' : ''}</urlset>
 `;
   return new Response(body, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }

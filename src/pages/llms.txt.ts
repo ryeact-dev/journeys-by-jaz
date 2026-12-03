@@ -1,3 +1,4 @@
+import { serviceHref } from '../data/services';
 import { SITE, NAME, EMAIL, PHONE_DISPLAY, PLAN_URL, DESCRIPTION, kinds } from '../data/site';
 
 const anchors = ['theme-park', 'cruises', 'all-inclusive', 'group-travel'];
@@ -16,7 +17,7 @@ Key facts:
 - Contact: ${PHONE_DISPLAY}, ${EMAIL}
 
 ## Services
-${kinds.map(([t, d], i) => `- [${t}](${SITE}/#${anchors[i]}): ${d}`).join('\n')}
+${kinds.map(([t, d], i) => { const h = serviceHref(anchors[i] as any, true); return `- [${t}](${SITE}${h.startsWith('#') ? '/' + h : h}): ${d}`; }).join('\n')}
 
 ## How it works and pricing
 - [How to plan a Disney vacation on a budget in 3 steps](${SITE}/#how-it-works): Tell Jaz your dates, budget and travelers; she researches; you choose and book through a secure Enchanted Escapes Travel form.

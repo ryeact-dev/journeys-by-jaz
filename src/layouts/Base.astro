@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import animations from '../scripts/animations.js?raw';
 import { SITE, NAME, LAST_MOD } from '../data/site';
-interface Props { title: string; description: string; path?: string; image?: string; imageAlt?: string; preloadHero?: boolean; }
+interface Props { title: string; description: string; path?: string; image?: string; imageAlt?: string; preloadHero?: boolean; noindex?: boolean; keywords?: string; }
 const {
   title,
   description,
@@ -10,7 +10,10 @@ const {
   image = '/og-image.jpg',
   imageAlt = 'Journeys by Jaz: a cruise ship docked under a deep blue sky',
   preloadHero = true,
+  noindex = false,
+  keywords = 'travel agent Houston, vacation planner, Disney vacation planner, Universal Orlando vacation, all-inclusive resorts, cruises from Galveston, group travel, family reunion trips, budget vacation planning, Houston travel agent, Enchanted Escapes Travel',
 } = Astro.props;
+const robots = noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1';
 const url = SITE + path;
 const ogImage = SITE + image;
 ---
@@ -21,11 +24,11 @@ const ogImage = SITE + image;
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="keywords" content="travel agent Houston, vacation planner, Disney vacation planner, Universal Orlando vacation, all-inclusive resorts, cruises from Galveston, group travel, family reunion trips, budget vacation planning, Houston travel agent, Enchanted Escapes Travel" />
+    <meta name="keywords" content={keywords} />
     <meta name="author" content={NAME} />
-    <meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="googlebot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
-    <meta name="bingbot" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" />
+    <meta name="robots" content={robots} />
+    <meta name="googlebot" content={robots} />
+    <meta name="bingbot" content={robots} />
     <link rel="canonical" href={url} />
     <link rel="alternate" hreflang="en-US" href={url} />
     <link rel="alternate" hreflang="x-default" href={url} />
